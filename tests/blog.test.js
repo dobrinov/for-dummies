@@ -34,7 +34,7 @@ test('всеки анализ има тема, дата, заглавие и а�
 });
 
 test('новите страници се рисуват', () => {
-  for (const id of ['home', 'data', 'budget-2027', 'taxes-2027']) {
+  for (const id of ['home', 'data', 'budget-2027', 'taxes-2027', 'spravochnik', 'why']) {
     const html = PAGES[id].render(fresh());
     assert.ok(html.length > 500, id);
     assert.ok(!html.includes('undefined') && !html.includes('NaN'), `${id}: undefined/NaN в HTML`);
@@ -45,7 +45,8 @@ test('филтърът по тема показва само тези анали
   const s = fresh();
   s.ui.home = { topic: 'sofia' };
   const html = PAGES.home.render(s);
-  for (const a of ARTICLES) assert.equal(html.includes(a.title), a.topic === 'sofia', a.id);
+  const shelf = html.slice(html.indexOf('class="d-shelf"'));
+  for (const a of ARTICLES) assert.equal(shelf.includes(`d-book-title">${a.title}<`), a.topic === 'sofia', a.id);
 });
 
 test('всеки раздел в „Данни“ се рисува без грешки', () => {
@@ -85,11 +86,33 @@ test('данъци 2027: четирите заплати, дялът и годи
   assert.equal(PERSONAS.length, 4);
   assert.equal(MIN_BY_YEAR.length, YRS.length);
   assert.equal(CAP_BY_YEAR.length, YRS.length);
-  for (let i = 0; i < 4; i++) for (const year of [false, true]) {
+  // Плъзгачът: всяка заплата и година, месечно и годишно, рисува се без NaN.
+  for (const year of [2026, 2027]) for (const gross of [100, 620.2, 1400, 2400, 4000, 99999]) for (const yearly of [false, true]) {
     const s = fresh();
-    s.ui['taxes-2027'] = { sel: i, year };
+    s.ui['taxes-2027'] = { gross, year, yearly };
     const html = PAGES['taxes-2027'].render(s);
-    assert.ok(!html.includes('NaN') && !html.includes('undefined'), `persona ${i}`);
-    assert.ok(html.includes('aria-selected="true"'));
+    assert.ok(!html.includes('NaN') && !html.includes('undefined'), `${year} ${gross}`);
+    assert.ok(html.includes('type="range"') && html.includes('Пищов'));
   }
+  const { calcState, GROSS_MAX } = await import('../src/pages/taxes2027.js');
+  const st = (gross, year) => { const s = fresh(); s.ui['taxes-2027'] = { gross, year }; return calcState(s); };
+  assert.equal(st(100, 2027).gross, 660, 'не под минималната');
+  assert.equal(st(99999, 2027).gross, GROSS_MAX, 'не над края на плъзгача');
+});
+
+test('справочник: всички показатели, теми, търсене и стари адреси', async () => {
+  const { indicators, THEMES } = await import('../src/pages/reference.js');
+  const { DATA_TABS } = await import('../src/pages/data.js');
+  const all = indicators();
+  assert.equal(all.length, DATA_TABS.reduce((n, t) => n + t.page.order.length, 0), 'нито един показател не е изгубен');
+  for (const t of DATA_TABS) assert.ok(THEMES.some((x) => x.tabs.includes(t.label)), `${t.label} няма тема`);
+  for (const tema of [null, ...THEMES.map((t) => t.id)]) {
+    const s = fresh();
+    s.tema = tema;
+    const html = PAGES.spravochnik.render(s);
+    assert.ok(!html.includes('NaN') && !html.includes('undefined'), String(tema));
+  }
+  const s = fresh();
+  s.ui.spravochnik = { q: 'няма-такъв-показател' };
+  assert.match(PAGES.spravochnik.render(s), /data-empty>/, 'празното търсене показва съобщение');
 });

@@ -15,5 +15,7 @@ import links from './links.js';
 import data from './data.js';
 import budget2027 from './budget2027.js';
 import taxes2027 from './taxes2027.js';
+import reference from './reference.js';
+import why from './why.js';
 
-export const PAGES = { home, population, income, health, regions, economy, budget, taxes, admin, security, justice, energy, links, data, 'budget-2027': budget2027, 'taxes-2027': taxes2027 };
+export const PAGES = { home, population, income, health, regions, economy, budget, taxes, admin, security, justice, energy, links, data, 'budget-2027': budget2027, 'taxes-2027': taxes2027, spravochnik: reference, why };

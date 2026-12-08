@@ -177,7 +177,7 @@ const page = `<!doctype html>
 <link rel="canonical" href="https://dobrinov.github.io/bulgaria-in-numbers/sofia-mayors-report.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="bg_BG">
-<meta property="og:site_name" content="България в цифри">
+<meta property="og:site_name" content="stuff for dummies">
 <meta property="og:title" content="Кметовете и СОС на София, 1995–2026 — пълен доклад">
 <meta property="og:description" content="Четирима кмета и осем общински съвета, оценени по документи и данни.">
 <meta property="og:url" content="https://dobrinov.github.io/bulgaria-in-numbers/sofia-mayors-report.html">
@@ -259,7 +259,7 @@ i.t-hi,i.t-mid{background:var(--good)}i.t-low{background:var(--warn)}i.t-bad{bac
   <div class="wrap">
     <div class="head-top">
       <a class="back" href="./sofia-mayors.html">← Интерактивният преглед</a>
-      <nav class="head-links" aria-label="Сайт"><a href="./">България в цифри</a></nav>
+      <nav class="head-links" aria-label="Сайт"><a href="./">stuff for dummies</a></nav>
     </div>
     <div class="hero">
       <img class="coa" src="./sofia-coa.png" alt="Гербът на София" width="132" height="153">
@@ -284,7 +284,7 @@ ${html}
 <footer class="site-foot"><div class="wrap">
   <span>Съставено от публични документи: доклади на Сметната палата, отчети за бюджета и дълга на Столична община, документи на СОС, Евростат, съдебни решения и медийни публикации.</span>
   <span>Етикети за доказателствата: <span class="ev ev-Д">Д</span> документирано · <span class="ev ev-М">М</span> медийна информация · <span class="ev ev-С">С</span> самоотчет на общината · <span class="ev ev-Т">Т</span> твърдение или обвинение · <span class="ev ev-О">О</span> само откъс от търсачка.</span>
-  <span>„България в цифри“ е независим граждански проект. Гербът на София е използван като символ на града и не означава одобрение от Столична община.</span>
+  <span>„stuff for dummies“ е независим граждански проект. Гербът на София е използван като символ на града и не означава одобрение от Столична община.</span>
 </div></footer>
 </body>
 </html>

@@ -36,6 +36,7 @@ export const state = {
   metric: {}, // избран показател за графиката, по страница
   mapMetric: {}, // избран показател на картата, по страница
   real: readStoredReal(), // показва сумите и без инфлацията (в цени от последната година)
+  tema: null, // тема в справочника (#/spravochnik?tema=pari)
   ui: {}, // свободно място за състояние на отделни раздели
   navOpen: false,
 };
@@ -49,11 +50,13 @@ export function parseHash(hash = window.location.hash) {
     out.region = r === '' ? null : Number(r);
   }
   if (params.has('year')) out.year = Number(params.get('year'));
+  if (params.has('tema')) out.tema = params.get('tema');
   return out;
 }
 
-export function hashFor(route, { region = state.region, year = null } = {}) {
+export function hashFor(route, { region = state.region, year = null, tema = null } = {}) {
   const params = new URLSearchParams();
+  if (tema) params.set('tema', tema);
   if (region != null) params.set('region', String(region));
   if (year != null) params.set('year', String(year));
   const q = params.toString();
@@ -68,7 +71,7 @@ export function update(patch) {
   if ('real' in patch) {
     try { window.localStorage.setItem(REAL_KEY, patch.real ? '1' : '0'); } catch { /* без запазване */ }
   }
-  const target = hashFor(state.route, { region: state.region, year: state.year });
+  const target = hashFor(state.route, { region: state.region, year: state.year, tema: state.route === 'spravochnik' ? state.tema : null });
   if (window.location.hash !== target) window.history.replaceState(null, '', target);
   listeners.forEach((fn) => fn({ routeChanged }));
 }
@@ -83,5 +86,6 @@ export function syncFromHash() {
   const patch = { route: h.route, navOpen: false };
   if ('region' in h) patch.region = h.region;
   patch.year = 'year' in h ? h.year : null;
+  patch.tema = h.tema || null;
   update(patch);
 }

@@ -1,48 +1,39 @@
-// Начало на блога: страната в три числа, всички анализи и други проекти.
-import { POPULATION, YEARS, fmt, esc } from '../lib/format.js';
-import { stripes } from '../lib/bn.js';
+// Начало: голямото заглавие, рафтът с наръчници, защо „for dummies“ и други проекти.
+import { esc } from '../lib/format.js';
 import { hashFor } from '../lib/state.js';
+import { bigTitle } from '../components/header.js';
 import { ARTICLES, TOPICS, showDate } from '../articles.js';
-import income from './income.js';
-import { B2027 } from './budget2027.js';
 
-function lastKnown(values) {
-  let i = values.length - 1;
-  while (i > 0 && values[i] == null) i--;
-  return i;
-}
-
-function hero() {
-  const pop = POPULATION[POPULATION.length - 1];
-  const pop0 = POPULATION[0];
-  const gdp = income.metrics.gdpPps.values;
-  const gi = lastKnown(gdp);
-  return stripes([
-    {
-      big: fmt(pop / 1e6, 2) + ' млн.', label: 'души живеят в България', src: `НСИ, 31.12.${YEARS[YEARS.length - 1]}`,
-      value: pop, max: pop0, mark: pop0, tick: 'white', href: hashFor('population'),
-      more: `С ${fmt((1 - pop / pop0) * 100, 1)}% по-малко от ${fmt(pop0 / 1e6, 2)} млн. през ${YEARS[0]} г. — сивата черта.`,
-    },
-    {
-      big: fmt(gdp[gi]) + '%', label: 'от средния доход в ЕС', src: `Евростат, ${YEARS[gi]}`,
-      value: gdp[gi], max: 100, mark: gdp[0], tick: 'green', href: hashFor('income'),
-      more: `БВП на човек по покупателна способност. През ${YEARS[0]} г. беше ${fmt(gdp[0])}% — сивата черта.`,
-    },
-    {
-      big: fmt(B2027.deficitPct, 1) + '%', label: 'дефицит през 2027 г.', src: 'МФ, проектобюджет',
-      value: B2027.deficitPct, max: 6, mark: 3, tick: 'red', href: '#/budget-2027',
-      more: 'Таванът на ЕС е 3% — сивата черта. Скалата стига до 6%.',
-    },
-  ]);
-}
-
-function postRow(a) {
+function book(a) {
   const topic = TOPICS.find((t) => t.id === a.topic);
-  return `<a class="post" href="${esc(a.href)}">
-    <span class="post-big num">${esc(a.big)}</span>
-    <span class="post-text"><span class="post-title">${esc(a.title)}</span><span class="post-dek">${esc(a.dek)}</span></span>
-    <span class="post-meta">${esc(topic ? topic.label : '')} · ${esc(showDate(a.date))}</span>
+  return `<a class="d-book" href="${esc(a.href)}">
+    <span class="d-cover">
+      <span class="d-cover-top"><small>${esc(topic ? topic.label : '')}</small><span class="d-book-title">${esc(a.title)}</span></span>
+      <span class="d-cover-stripe"></span>
+      <span class="d-cover-body"><i>for dummies</i>
+        <span class="d-cover-big"><strong class="num">${esc(a.big)}</strong><span>${esc(a.bigNote || '')}</span></span>
+      </span>
+    </span>
+    <span class="d-book-dek">${esc(a.dek)}</span>
+    <span class="d-book-date">${esc(showDate(a.date))}</span>
   </a>`;
+}
+
+/** Карето „Защо for dummies?“ — на началото и на собствена страница. */
+export function whyBox({ heading = 'h2' } = {}) {
+  return `
+  <div class="d-box">
+    <div class="d-box-icon"><span style="width:72px;height:72px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900" aria-hidden="true">?</span>ЗАЩО ТАКА</div>
+    <div class="d-box-text" style="gap:14px">
+      <${heading} style="font-size:clamp(30px,4vw,42px);font-weight:900;line-height:1.05;letter-spacing:-.02em">Защо „for dummies“?</${heading}>
+      <p style="font-size:19px">„For Dummies“ (буквално „за глупаци“) е поредица от наръчници на английски. Първата книга, „DOS For Dummies“ от Дан Гукин, излиза през 1991 г. и обяснява компютрите на хора, които се плашат от тях. След нея идват хиляди заглавия: за данъци, вино, китара, почти всичко.</p>
+      <p style="font-size:19px">Идеята е проста: никой не е глупав, просто темата е обяснена зле. Книгите говорят с човешки думи, дават едно нещо наведнъж и отбелязват важното с карета „Запомнете“ и „Внимание“. Тук правим същото с всякакви теми.</p>
+      <div class="d-why-foot">
+        <a href="https://www.dummies.com/">Поредицата: dummies.com</a>
+        <span>Сайтът не е свързан с Wiley и поредицата For Dummies. „For Dummies“ е тяхна търговска марка.</span>
+      </div>
+    </div>
+  </div>`;
 }
 
 const PROMO = `
@@ -58,30 +49,53 @@ const PROMO = `
 
 export default {
   id: 'home',
+  bleed: true,
   render(state) {
     const ui = (state.ui.home ||= { topic: 'all' });
     const list = ARTICLES.filter((a) => ui.topic === 'all' || a.topic === ui.topic);
     const chips = [{ id: 'all', label: 'Всички' }, ...TOPICS];
     return `
-    <div class="blog">
-      <section class="stack-lg" aria-labelledby="hero-h">
-        <h1 id="hero-h">Страната в три числа</h1>
-        <p class="lead">Анализи на важни теми с официални данни. Посочете ред за контекст, кликнете за целия анализ.</p>
-        ${hero()}
-      </section>
+    ${bigTitle({ question: 'Чудите се как работи нещо?', word: 'Обяснено' })}
+    <section class="d-intro">
+      <div class="wrap-d">
+        <p class="d-slogan">Сложните неща, обяснени просто!</p>
+        <p class="d-lead">Наръчници за всичко, за което сте се чудили: от парите и държавата до науката и ежедневието. На български, с човешки думи и с източник за всеки факт. Заглавията са на английски: „for dummies“, като известните книги.</p>
+        <nav class="d-pills" aria-label="Наръчници">
+          ${ARTICLES.map((a) => `<a class="d-pill" href="${esc(a.href)}">${esc(a.title)}</a>`).join('')}
+          <a class="d-pill is-light" href="${hashFor('spravochnik')}">Справочник</a>
+        </nav>
+      </div>
+    </section>
+    <div class="d-rule"></div>
 
-      <section class="stack" aria-labelledby="posts-h">
-        <div class="section-head">
-          <h2 id="posts-h" class="kicker">Анализи</h2>
-          <div class="chips" role="group" aria-label="Тема">
-            ${chips.map((c) => `<button type="button" data-action="topic" data-topic="${c.id}" aria-pressed="${ui.topic === c.id}">${esc(c.label)}</button>`).join('')}
-          </div>
+    <section class="d-section" aria-labelledby="shelf-h">
+      <div class="wrap-d">
+        <div class="d-ch-head">
+          <div class="d-ch-num">${ARTICLES.length}</div>
+          <div><span class="d-ch-kicker">Наръчника досега</span><h2 id="shelf-h">Рафтът</h2></div>
         </div>
-        <div class="post-list">${list.map(postRow).join('')}</div>
-      </section>
+        <div class="d-chips" role="group" aria-label="Тема">
+          ${chips.map((c) => `<button type="button" data-action="topic" data-topic="${c.id}" aria-pressed="${ui.topic === c.id}">${esc(c.label)}</button>`).join('')}
+        </div>
+        <div class="d-shelf">${list.map(book).join('')}</div>
+      </div>
+    </section>
 
-      ${PROMO}
-    </div>`;
+    <section class="d-home-end">
+      <div class="wrap-d">
+        ${whyBox()}
+        <div class="d-glossary">
+          <span>КАК СЕ ЧЕТЕ НАРЪЧНИК</span>
+          <dl>
+            <div><dt>Глави</dt><dd>всеки наръчник е разделен на кратки глави, по една тема.</dd></div>
+            <div><dt>Карета</dt><dd>„Запомнете“, „Внимание“, „Техническо“ и „Съвет“ показват важното.</dd></div>
+            <div><dt>Пищов</dt><dd>накрая няколко реда, които стигат да запомните всичко.</dd></div>
+            <div><dt>Справочник</dt><dd>всички числа, ставки и думи от наръчниците, на едно място.</dd></div>
+          </dl>
+        </div>
+        ${PROMO}
+      </div>
+    </section>`;
   },
   actions: {
     topic: (el, { state, update }) => update({ ui: { ...state.ui, home: { topic: el.dataset.topic } } }),
