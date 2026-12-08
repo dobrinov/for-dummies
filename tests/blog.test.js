@@ -34,7 +34,7 @@ test('всеки анализ има тема, дата, заглавие и а�
 });
 
 test('новите страници се рисуват', () => {
-  for (const id of ['home', 'data', 'budget-2027']) {
+  for (const id of ['home', 'data', 'budget-2027', 'taxes-2027']) {
     const html = PAGES[id].render(fresh());
     assert.ok(html.length > 500, id);
     assert.ok(!html.includes('undefined') && !html.includes('NaN'), `${id}: undefined/NaN в HTML`);
@@ -71,4 +71,25 @@ test('блоковете: години, зум, живо число, показ�
   assert.ok(z.includes('data-path="0"') && z.includes('aria-disabled="true"'));
   assert.ok(live({ text: '1', tip: 'т', panel: 'p1' }).includes('aria-controls="p1"'));
   assert.equal(metricRow({ label: 'x', src: 's', years: [1, 2], values: [null, null], show: String }), '');
+});
+
+test('данъци 2027: четирите заплати, дялът и годините', async () => {
+  const { payslip, PERSONAS, EE, ER, YRS, MIN_BY_YEAR, CAP_BY_YEAR } = await import('../src/pages/taxes2027.js');
+  assert.equal(Math.round(EE * 100), 1378);
+  assert.equal(Math.round(ER * 100), 1892);
+  const min27 = payslip(660, 2400);
+  assert.equal(min27.net.toFixed(2), '512.14');
+  assert.equal(((min27.take / min27.cost) * 100).toFixed(1), '34.7');
+  // Над тавана осигуровките спират да растат.
+  assert.equal(payslip(4000, 2400).ee.toFixed(2), payslip(2400, 2400).ee.toFixed(2));
+  assert.equal(PERSONAS.length, 4);
+  assert.equal(MIN_BY_YEAR.length, YRS.length);
+  assert.equal(CAP_BY_YEAR.length, YRS.length);
+  for (let i = 0; i < 4; i++) for (const year of [false, true]) {
+    const s = fresh();
+    s.ui['taxes-2027'] = { sel: i, year };
+    const html = PAGES['taxes-2027'].render(s);
+    assert.ok(!html.includes('NaN') && !html.includes('undefined'), `persona ${i}`);
+    assert.ok(html.includes('aria-selected="true"'));
+  }
 });

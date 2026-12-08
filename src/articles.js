@@ -5,11 +5,17 @@
 
 export const TOPICS = [
   { id: 'budget', label: 'Бюджет' },
+  { id: 'taxes', label: 'Данъци' },
   { id: 'sofia', label: 'София' },
   { id: 'state', label: 'Държавата' },
 ];
 
 export const ARTICLES = [
+  {
+    id: 'taxes-2027', topic: 'taxes', date: '2026-12-08', href: '#/taxes-2027',
+    big: '34,7%', title: 'Данъци: колко плащаме и къде отиват',
+    dek: 'Минимална заплата и заплата на тавана, преди и след 1 януари 2027 г. Кой плаща, колко се събира и къде отиват парите.',
+  },
   {
     id: 'sofia-mayors', topic: 'sofia', date: '2026-11-14', href: './sofia-mayors.html',
     big: '4 кмета', title: 'Кметовете и СОС на София, 1995–2026',
