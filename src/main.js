@@ -1,4 +1,6 @@
 import './styles.css';
+import './blog.css';
+import { initBn } from './lib/bn.js';
 import { state, update, onChange, syncFromHash } from './lib/state.js';
 import { renderHeader } from './components/header.js';
 import { renderSectionPage } from './components/sectionPage.js';
@@ -11,7 +13,8 @@ function render({ routeChanged } = {}) {
   const page = PAGES[state.route] || PAGES.home;
   const body = page.render ? page.render(state) : renderSectionPage(page, state);
   const info = findPage(state.route);
-  document.title = info ? `${info.label} — България в цифри` : 'България в цифри';
+  const name = page.docTitle || (info && info.label);
+  document.title = name ? `${name} — България в цифри` : 'България в цифри — анализи с официални данни';
   const scroll = window.scrollY;
   app.innerHTML = `${renderHeader(state)}<main class="wrap main">${body}</main>${footer()}`;
   if (routeChanged) window.scrollTo(0, 0);
@@ -20,8 +23,8 @@ function render({ routeChanged } = {}) {
 
 function footer() {
   return `<footer class="site-footer"><div class="wrap footer-row">
-    <span>България в цифри — независим граждански проект с отворени данни.</span>
-    <span>Източници: НСИ, Евростат, МВР, НОИ, ВСС, Министерски съвет.</span>
+    <span>България в цифри — анализи с официални данни. Източници: НСИ, Евростат, МФ, МВР, НОИ, ВСС, Министерски съвет.</span>
+    <span><a href="https://github.com/dobrinov/bulgaria-in-numbers">GitHub</a> · <a href="https://dobrinov.github.io/history-book-2050/">Дългата промяна, 1989–2026</a></span>
   </div></footer>`;
 }
 
@@ -65,6 +68,7 @@ app.addEventListener('click', (e) => {
   if (a && state.navOpen) state.navOpen = false;
 });
 
+initBn(app);
 onChange(render);
 window.addEventListener('hashchange', syncFromHash);
 syncFromHash();

@@ -1,0 +1,74 @@
+// Проверки на блога: анализи, нови страници и блоковете „Разкрий“. Пускане: npm test
+import { registerHooks } from 'node:module';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+registerHooks({
+  load(url, context, next) {
+    if (url.endsWith('.css')) return { format: 'module', source: 'export default "";', shortCircuit: true };
+    return next(url, context);
+  },
+});
+
+const { PAGES } = await import('../src/pages/index.js');
+const { ARTICLES, TOPICS, showDate } = await import('../src/articles.js');
+const { DATA_TABS } = await import('../src/pages/data.js');
+const { years, zoom, live, metricRow } = await import('../src/lib/bn.js');
+
+const fresh = () => ({ route: 'home', year: null, region: null, metric: {}, mapMetric: {}, real: true, ui: {}, navOpen: false });
+
+test('всеки анализ има тема, дата, заглавие и адрес', () => {
+  const ids = new Set();
+  for (const a of ARTICLES) {
+    assert.ok(!ids.has(a.id), `повторен id ${a.id}`);
+    ids.add(a.id);
+    assert.ok(TOPICS.some((t) => t.id === a.topic), `${a.id}: непозната тема`);
+    assert.match(a.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(a.title && a.dek && a.big, a.id);
+    if (a.href.startsWith('#/')) assert.ok(PAGES[a.href.slice(2)], `${a.id}: няма страница ${a.href}`);
+    else assert.match(a.href, /^\.\/[\w-]+\.html$/);
+  }
+  const dates = ARTICLES.map((a) => a.date);
+  assert.deepEqual(dates, [...dates].sort().reverse(), 'най-новите първи');
+  assert.equal(showDate('2026-11-06'), '6 ноември 2026');
+});
+
+test('новите страници се рисуват', () => {
+  for (const id of ['home', 'data', 'budget-2027']) {
+    const html = PAGES[id].render(fresh());
+    assert.ok(html.length > 500, id);
+    assert.ok(!html.includes('undefined') && !html.includes('NaN'), `${id}: undefined/NaN в HTML`);
+  }
+});
+
+test('филтърът по тема показва само тези анализи', () => {
+  const s = fresh();
+  s.ui.home = { topic: 'sofia' };
+  const html = PAGES.home.render(s);
+  for (const a of ARTICLES) assert.equal(html.includes(a.title), a.topic === 'sofia', a.id);
+});
+
+test('всеки раздел в „Данни“ се рисува без грешки', () => {
+  for (let i = 0; i < DATA_TABS.length; i++) {
+    const s = fresh();
+    s.ui.data = { tab: i };
+    const html = PAGES.data.render(s);
+    assert.ok(!html.includes('NaN') && !html.includes('undefined'), DATA_TABS[i].label);
+  }
+});
+
+test('бюджет 2027: разбивките събират приходите и разходите', async () => {
+  const { B2027 } = await import('../src/pages/budget2027.js');
+  const html = PAGES['budget-2027'].render(fresh());
+  assert.ok(html.includes('€56,76 млрд.') && html.includes('€50,76 млрд.'));
+  assert.equal(Math.round((B2027.spending - B2027.revenue) / 100) * 100, B2027.deficit);
+});
+
+test('блоковете: години, зум, живо число, показател', () => {
+  const y = years({ points: [{ year: 2024, value: -3 }, { year: 2025, value: null }, { year: 2026, value: 1, plan: true }], show: String, ref: { value: -3, label: 'таван' } });
+  assert.ok(y.includes('is-plan') && y.includes('is-empty') && y.includes('таван'));
+  const z = zoom({ tree: { label: 'Всичко', kids: [{ label: 'А', value: 3, kids: [{ label: 'А1', value: 3 }] }, { label: 'Б', value: 1 }] }, show: String });
+  assert.ok(z.includes('data-path="0"') && z.includes('aria-disabled="true"'));
+  assert.ok(live({ text: '1', tip: 'т', panel: 'p1' }).includes('aria-controls="p1"'));
+  assert.equal(metricRow({ label: 'x', src: 's', years: [1, 2], values: [null, null], show: String }), '');
+});

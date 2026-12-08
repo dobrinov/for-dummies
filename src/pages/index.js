@@ -12,5 +12,7 @@ import security from './security.js';
 import justice from './justice.js';
 import energy from './energy.js';
 import links from './links.js';
+import data from './data.js';
+import budget2027 from './budget2027.js';
 
-export const PAGES = { home, population, income, health, regions, economy, budget, taxes, admin, security, justice, energy, links };
+export const PAGES = { home, population, income, health, regions, economy, budget, taxes, admin, security, justice, energy, links, data, 'budget-2027': budget2027 };

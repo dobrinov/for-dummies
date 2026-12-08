@@ -1,14 +1,15 @@
-// Горна лента: лого, къде се намираме и бутон „Раздели“.
+// Горна лента: лента от знамето, лого, „Анализи“, „Данни“ и меню „Теми“ с всички раздели.
 import { GROUPS, findPage } from '../pages/registry.js';
 import { esc } from '../lib/format.js';
 import { hashFor } from '../lib/state.js';
 
+const BLOG_ROUTES = new Set(['home', 'budget-2027']);
+
 export function renderHeader(state) {
-  const cur = findPage(state.route);
-  const crumb = cur ? `${cur.group} › ${cur.label}` : '';
   const open = state.navOpen;
+  const inTopics = Boolean(findPage(state.route));
   const panel = open ? `
-    <nav id="nav-panel" class="nav-panel" aria-label="Всички раздели">
+    <nav id="nav-panel" class="nav-panel" aria-label="Всички теми">
       <div class="wrap nav-grid">
         ${GROUPS.map((g) => `
           <div class="nav-group">
@@ -18,24 +19,25 @@ export function renderHeader(state) {
                 <strong>${esc(p.label)}</strong><span>${esc(p.desc)}</span>
               </a>`).join('')}
           </div>`).join('')}
-        <div class="nav-group">
-          <span class="eyebrow-dark">Начало</span>
-          <a href="${hashFor('home')}" class="nav-link${state.route === 'home' ? ' is-current' : ''}"><strong>Начало</strong><span>Обзор на всички раздели</span></a>
-        </div>
       </div>
     </nav>` : '';
+  const link = (href, label, on) => `<a class="nav-top${on ? ' is-current' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${label}</a>`;
   return `
   <header class="site-header">
+    <div class="flag-band" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="wrap header-row">
       <a class="logo" href="${hashFor('home')}">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 22 L13 15 L18 18 L24 9" fill="none" stroke="#8FB0FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="flag-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>България в цифри</span>
       </a>
-      <span class="crumb">${esc(crumb)}</span>
-      <button type="button" class="nav-toggle${open ? ' is-open' : ''}" data-action="toggle-nav" aria-expanded="${open}" aria-controls="nav-panel">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'}"/></svg>
-        ${open ? 'Затвори' : 'Раздели'}
-      </button>
+      <nav class="nav-main" aria-label="Основно меню">
+        ${link(hashFor('home'), 'Анализи', BLOG_ROUTES.has(state.route))}
+        ${link(hashFor('data'), 'Данни', state.route === 'data')}
+        <button type="button" class="nav-toggle${open || inTopics ? ' is-open' : ''}" data-action="toggle-nav" aria-expanded="${open}" aria-controls="nav-panel">
+          Теми
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="${open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'}"/></svg>
+        </button>
+      </nav>
     </div>
     ${panel}
   </header>`;
