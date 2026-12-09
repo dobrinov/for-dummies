@@ -1,8 +1,8 @@
 {
-  "name": "bulgaria-v-tsifri",
+  "name": "stuff-for-dummies",
   "version": "1.0.0",
   "private": true,
-  "description": "България в цифри — официални данни за България от 2015 г. насам",
+  "description": "stuff for dummies — сложните неща, обяснени просто",
   "type": "module",
   "scripts": {
     "dev": "vite",

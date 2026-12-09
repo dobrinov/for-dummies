@@ -37,7 +37,7 @@ function render({ routeChanged } = {}) {
 function footer() {
   return `<footer class="site-footer"><div class="wrap footer-row">
     <span>stuff <i>for dummies</i> · сложните неща, обяснени просто. Не е свързан с поредицата For Dummies на Wiley.</span>
-    <span><a href="https://github.com/dobrinov/bulgaria-in-numbers">GitHub</a> · <a href="https://dobrinov.github.io/history-book-2050/">Дългата промяна, 1989–2026</a></span>
+    <span><a href="https://github.com/dobrinov/stuff-for-dummies">GitHub</a> · <a href="https://dobrinov.github.io/history-book-2050/">Дългата промяна, 1989–2026</a></span>
   </div></footer>`;
 }
 
