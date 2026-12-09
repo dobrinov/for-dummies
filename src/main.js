@@ -7,6 +7,7 @@ import { renderHeader } from './components/header.js';
 import { renderSectionPage } from './components/sectionPage.js';
 import { PAGES } from './pages/index.js';
 import { findPage } from './pages/registry.js';
+import { shareUrl } from './lib/share.js';
 
 const app = document.getElementById('app');
 
@@ -19,6 +20,11 @@ export const REDIRECTS = {
 };
 const PAGE_REDIRECTS = { 'budget-2027': './budget-2027-for-dummies.html' };
 
+function syncShareUrl() {
+  const next = shareUrl(location.pathname, location.hash, state.route);
+  if (next) history.replaceState(history.state, '', next);
+}
+
 function render({ routeChanged } = {}) {
   if (PAGE_REDIRECTS[state.route]) { window.location.replace(PAGE_REDIRECTS[state.route]); return; }
   if (REDIRECTS[state.route]) { window.location.replace('#/' + REDIRECTS[state.route]); return; }
@@ -30,6 +36,7 @@ function render({ routeChanged } = {}) {
   const scroll = window.scrollY;
   const main = page.bleed ? `<main class="main-bleed">${body}</main>` : `<main class="wrap main">${body}</main>`;
   app.innerHTML = `${renderHeader(state)}${main}${footer()}`;
+  syncShareUrl();
   if (routeChanged) window.scrollTo(0, 0);
   else window.scrollTo(0, scroll);
 }

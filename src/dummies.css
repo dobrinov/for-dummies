@@ -196,3 +196,12 @@ a:hover { color: var(--leaf); }
 /* Old pages and footer: same column as the header */
 .wrap { max-width: 1080px; padding-left: 20px; padding-right: 20px; }
 @media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } }
+
+/* Плаваща подсказка над парче от лентата */
+.bn-scope:has(.bn-float) { position: relative; }
+.bn-float { position: absolute; z-index: 20; transform: translate(-50%, calc(-100% - 12px)); width: max-content; max-width: min(320px, 90vw); background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.bn-float[hidden] { display: none; }
+.bn-float::after { content: ''; position: absolute; top: 100%; left: var(--arrow, 50%); transform: translateX(-50%); border: 8px solid transparent; border-top-color: var(--ink); }
+.bn-float-t { color: var(--sun); font-weight: 800; font-size: 15px; }
+.bn-float-v { font-weight: 800; font-size: 17px; }
+.bn-float-b { font-size: 13px; line-height: 1.4; color: #ddd; }

@@ -1,8 +1,8 @@
-"""Генерира PNG изображения със знамето на България (без външни библиотеки).
+"""Генерира иконата apple-touch-icon със знамето на България (без външни библиотеки).
 
     python3 scripts/flag-images.py
 
-Създава public/og-image.png (1200×630) и public/apple-touch-icon.png (180×180).
+Създава public/apple-touch-icon.png (180×180). Изображенията за споделяне са в scripts/og/.
 """
 import struct
 import zlib
@@ -28,5 +28,4 @@ def png(path, width, height):
 
 
 root = Path(__file__).resolve().parent.parent / "public"
-png(root / "og-image.png", 1200, 630)
 png(root / "apple-touch-icon.png", 180, 180)

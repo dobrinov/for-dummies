@@ -116,3 +116,101 @@ test('справочник: всички показатели, теми, тър�
   s.ui.spravochnik = { q: 'няма-такъв-показател' };
   assert.match(PAGES.spravochnik.render(s), /data-empty>/, 'празното търсене показва съобщение');
 });
+
+// Всеки наръчник има собствени og: заглавие, описание и картинка.
+test('every article has its own og: title, description and image', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const { sharePages, withMeta, SITE } = await import('../scripts/share-pages.mjs');
+  const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const og = (html, key) => (html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`)) || [])[1];
+  const pages = sharePages(ARTICLES);
+  const seen = new Set();
+  for (const a of ARTICLES) {
+    let html;
+    let file;
+    if (a.href.startsWith('#/')) {
+      const p = pages.find((x) => x.route === a.href.slice(2));
+      assert.ok(p, `${a.id}: няма share/og в articles.js`);
+      file = p.file;
+      html = withMeta(index, p);
+      assert.match(html, new RegExp(`replaceState\\(null, '', '#/${p.route}'\\)`));
+    } else {
+      file = a.href.replace('./', '');
+      html = readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+    }
+    for (const key of ['og:title', 'og:description', 'og:image', 'og:image:alt', 'twitter:image']) {
+      assert.ok(og(html, key), `${a.id}: няма ${key}`);
+      assert.notEqual(og(html, key), og(index, key), `${a.id}: ${key} е като на началната страница`);
+    }
+    assert.ok(og(html, 'og:title').includes('for dummies'), `${a.id}: заглавието трябва да е „… for dummies“`);
+    assert.equal(og(html, 'og:url'), SITE + file);
+    const img = og(html, 'og:image');
+    assert.ok(img.startsWith(SITE));
+    assert.ok(existsSync(new URL(`../public/${img.slice(SITE.length)}`, import.meta.url)), `${a.id}: липсва ${img}`);
+    assert.ok(!seen.has(img), `${a.id}: картинката се повтаря`);
+    seen.add(img);
+  }
+});
+
+test('address bar moves to the guide share page and back', async () => {
+  const { shareUrl } = await import('../src/lib/share.js');
+  const base = '/stuff-for-dummies/';
+  assert.equal(shareUrl(base, '#/taxes-2027', 'taxes-2027'), base + 'taxes-2027-for-dummies.html#/taxes-2027');
+  assert.equal(shareUrl(base + 'taxes-2027-for-dummies.html', '#/taxes-2027', 'taxes-2027'), null);
+  assert.equal(shareUrl(base + 'taxes-2027-for-dummies.html', '#/spravochnik', 'spravochnik'), base + '#/spravochnik');
+  assert.equal(shareUrl(base, '#/spravochnik', 'spravochnik'), null);
+  assert.equal(shareUrl(base + 'index.html', '#/', 'home'), null);
+  assert.equal(shareUrl(base, '#/admin', 'admin'), base + 'state-pay-for-dummies.html#/admin');
+});
+
+test('taxes bars have a floating tooltip on every piece', () => {
+  const html = PAGES["taxes-2027"].render(fresh());
+  const pieces = html.match(/class="tx-seg"[^>]*data-tt="[^"]+"[^>]*data-tv="[^"]+"/g) || [];
+  assert.ok(pieces.length >= 9, `${pieces.length} парчета с подсказка`);
+  assert.equal((html.match(/class="bn-float"/g) || []).length, 4); // заплата, фирма, кой плаща, по години
+});
+
+test('company owner: every euro the clients pay is accounted for', async () => {
+  const { bizCalc, asSalary, VAT_TH } = await import('../src/pages/taxesBiz.js');
+  for (const clients of ['firms', 'people']) {
+    for (const vat of [false, true]) {
+      for (const rev of [5000, 40000, 59000, 61000, 200000]) {
+        for (const costs of [0, 20, 80]) {
+          const r = bizCalc({ year: 2027, rev, costs, clients, vat });
+          const sum = r.supNet + r.vatToState + r.cit + r.div + r.ins + r.you;
+          assert.ok(Math.abs(sum - r.pay) < 1e-6, `${clients} ${vat} ${rev} ${costs}`);
+          assert.equal(r.reg, vat || rev > VAT_TH[2027]);
+        }
+      }
+    }
+  }
+  // Без ДДС, €40 000 продажби, 20% разходи: 10% печалба, 5% дивидент, 27,8% от €660 × 12.
+  const r = bizCalc({ year: 2027, rev: 40000, costs: 20, clients: 'firms', vat: false });
+  assert.equal(Math.round(r.take), 8175);
+  assert.equal(r.share.toFixed(1), '24.5');
+  // С клиенти фирми ДДС-то не е тежест; с клиенти хора е 1/6 от цената.
+  assert.equal(bizCalc({ year: 2027, rev: 40000, costs: 0, clients: 'firms', vat: true }).vatToState, 0);
+  assert.ok(Math.abs(bizCalc({ year: 2027, rev: 30000, costs: 0, clients: 'people', vat: true }).vatToState - 6000) < 1e-9);
+  // Над прага регистрацията е задължителна: €51 130 през 2026 г., €60 000 през 2027 г.
+  assert.equal(bizCalc({ year: 2026, rev: 55000, costs: 0, clients: 'firms', vat: false }).reg, true);
+  assert.equal(bizCalc({ year: 2027, rev: 55000, costs: 0, clients: 'firms', vat: false }).reg, false);
+  // Заплата със същата цена на труда: до тавана 34,7%.
+  assert.equal(asSalary(12 * 1000, 2027).share.toFixed(1), '34.7');
+});
+
+test('taxes page: chapters in order, company calculator and history chart', () => {
+  const s = fresh();
+  const html = PAGES['taxes-2027'].render(s);
+  const order = ['Ако сте на заплата', 'Ако имате фирма', 'Заплата или фирма?', 'По години', 'Кой плаща', 'Колко се събира и къде отива', 'Пищов'];
+  let at = -1;
+  for (const t of order) {
+    const i = html.indexOf(`<h2>${t}</h2>`);
+    assert.ok(i > at, `${t} е на място`);
+    at = i;
+  }
+  assert.match(html, /data-input="biz-rev"/);
+  assert.match(html, /class="tx-hc-dot"[^>]*data-tt=/);
+  // Над прага бутонът „Не“ за ДДС е заключен.
+  s.ui['taxes-biz'] = { rev: 70000 };
+  assert.match(PAGES['taxes-2027'].render(s), /data-action="biz-vat" data-on="0" aria-pressed="false" disabled/);
+});

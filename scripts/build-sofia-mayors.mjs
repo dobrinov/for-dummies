@@ -178,16 +178,19 @@ const page = `<!doctype html>
 <meta property="og:type" content="article">
 <meta property="og:locale" content="bg_BG">
 <meta property="og:site_name" content="stuff for dummies">
-<meta property="og:title" content="Кметовете и СОС на София, 1995–2026 — пълен доклад">
-<meta property="og:description" content="Четирима кмета и осем общински съвета, оценени по документи и данни.">
+<meta property="og:title" content="Кметовете на София for dummies — пълен доклад">
+<meta property="og:description" content="Кой как управлява София, 1995–2026: четирима кмета и осем общински съвета, оценени по документи и данни.">
 <meta property="og:url" content="https://dobrinov.github.io/stuff-for-dummies/sofia-mayors-report.html">
-<meta property="og:image" content="https://dobrinov.github.io/stuff-for-dummies/og-sofia-mayors.png">
+<meta property="og:image" content="https://dobrinov.github.io/stuff-for-dummies/og-sofia.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Гербът на София">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Кметовете на София for dummies: 4 кмета, 8 общински съвета, 30 години, с герба на София">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Кметовете и СОС на София — пълен доклад">
-<meta name="twitter:image" content="https://dobrinov.github.io/stuff-for-dummies/og-sofia-mayors.png">
+<meta name="twitter:title" content="Кметовете на София for dummies — пълен доклад">
+<meta name="twitter:description" content="Кой как управлява София, 1995–2026: четирима кмета и осем общински съвета, оценени по документи и данни.">
+<meta name="twitter:image" content="https://dobrinov.github.io/stuff-for-dummies/og-sofia.png">
+<meta name="twitter:image:alt" content="Кметовете на София for dummies: 4 кмета, 8 общински съвета, 30 години, с герба на София">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">

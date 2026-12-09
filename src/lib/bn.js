@@ -219,7 +219,35 @@ function setRead(scope, val, note) {
   if (n) n.textContent = note;
 }
 
+// Плаваща подсказка: елемент с data-tt (заглавие), data-tv (стойност) и data-tb (обяснение)
+// в .bn-scope, която съдържа .bn-float. Показва се точно над посочения елемент.
+export const FLOAT = '<div class="bn-float" role="tooltip" hidden><strong class="bn-float-t"></strong><span class="bn-float-v num"></span><span class="bn-float-b"></span></div>';
+
+function showFloat(el) {
+  const scope = el.closest('.bn-scope');
+  const tip = scope && scope.querySelector('.bn-float');
+  if (!tip) return;
+  tip.querySelector('.bn-float-t').textContent = el.dataset.tt;
+  tip.querySelector('.bn-float-v').textContent = el.dataset.tv || '';
+  tip.querySelector('.bn-float-b').textContent = el.dataset.tb || '';
+  tip.hidden = false;
+  const s = scope.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const half = tip.offsetWidth / 2;
+  const mid = r.left + r.width / 2 - s.left;
+  const x = Math.min(Math.max(mid, half), s.width - half);
+  tip.style.left = `${x}px`;
+  tip.style.top = `${r.top - s.top}px`;
+  tip.style.setProperty('--arrow', `${mid - x + half}px`);
+}
+
+function hideFloats(except) {
+  document.querySelectorAll('.bn-float:not([hidden])').forEach((t) => { if (t !== except) t.hidden = true; });
+}
+
 function onPoint(e) {
+  const tt = e.target.closest('[data-tt]');
+  if (tt) showFloat(tt);
   const el = e.target.closest('[data-rv]');
   if (!el) return;
   const scope = el.closest('.bn-scope');
@@ -230,6 +258,7 @@ function onPoint(e) {
 }
 
 function onLeave(e) {
+  if (e.target.closest('[data-tt]') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-tt]'))) hideFloats(null);
   const scope = e.target.closest('.bn-scope');
   if (!scope || (e.relatedTarget && scope.contains(e.relatedTarget))) return;
   // Годините запазват последния избор; останалите блокове се връщат по подразбиране.
@@ -268,6 +297,7 @@ function onClick(e) {
     return;
   }
   closeTips(null);
+  if (!e.target.closest('[data-tt]')) hideFloats(null);
   const z = e.target.closest('[data-zoom]');
   if (z) { zoomTo(z.dataset.zoom, z.dataset.path); return; }
   const head = e.target.closest('.bn-metric-head');
@@ -286,5 +316,5 @@ export function initBn(root = document) {
   root.addEventListener('mouseout', onLeave);
   root.addEventListener('focusout', onLeave);
   root.addEventListener('click', onClick);
-  root.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTips(null); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeTips(null); hideFloats(null); } });
 }

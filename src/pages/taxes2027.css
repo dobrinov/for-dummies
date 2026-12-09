@@ -49,3 +49,30 @@
   .tx-groups { grid-template-columns: minmax(0, 1fr); }
   .tx-seg { font-size: 12px; padding: 0 6px; }
 }
+
+/* Фирма: бутони за ДДС и клиенти, сравнение, графика по години */
+.tx-biz-costs { margin-top: 18px; }
+.tx-biz-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.tx-biz-row[hidden] { display: none; }
+.tx-biz-lab { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; min-width: 190px; }
+.d-chips button[disabled] { opacity: .35; cursor: not-allowed; }
+.d-stat small { font-size: 14px; font-weight: 600; color: var(--text-3, #555); }
+.tx-compare td { vertical-align: top; }
+.tx-compare td strong { display: block; font-size: 20px; font-weight: 900; }
+.tx-compare td span { display: block; font-size: 13px; color: var(--text-3, #555); }
+.tx-compare td em { display: block; font-size: 12px; font-style: normal; font-weight: 700; color: var(--leaf, #0F6B2E); }
+.tx-hc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tx-hc-grid { stroke: #d9d5c3; stroke-width: 1; }
+.tx-hc-ax { font: 600 13px Rubik, sans-serif; fill: #555; }
+.tx-hc-dot { cursor: default; outline: none; }
+.tx-hc-dot:hover, .tx-hc-dot:focus-visible { r: 10; }
+.tx-hc-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; font-weight: 600; }
+.tx-hc-legend li { display: flex; align-items: center; gap: 10px; }
+.tx-hc-key { width: 30px; border-top-width: 4px; }
+.tx-biz-costs strong { font-size: clamp(24px, 3.4vw, 32px) !important; }
+.tx-biz-ticks { position: relative; }
+.tx-biz-ticks .tx-th { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; color: var(--leaf, #0F6B2E); }
+.tx-biz-ticks .tx-th::before { content: ''; position: absolute; left: 50%; top: -14px; height: 10px; border-left: 2px solid var(--leaf, #0F6B2E); }
+.tx-biz-ticks { padding-bottom: 24px; }
+.tx-biz-ticks .tx-th { top: 24px; }
+.tx-biz-ticks .tx-th::before { top: -36px; height: 32px; border-left-style: dashed; }
