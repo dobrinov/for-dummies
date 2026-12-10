@@ -123,6 +123,29 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
 .difflist li.h{background:#111111;color:#FFE11A;font-size:13px;font-weight:800;letter-spacing:1.5px}
 .difflist li span:first-child{font-weight:800}
 @media (max-width:640px){.difflist li{grid-template-columns:1fr;gap:4px}.difflist li.h{display:none}.difflist li span:nth-child(2)::before{content:"Apple: ";font-weight:700}.difflist li span:nth-child(3)::before{content:"Ivkoni: ";font-weight:700}.bar{grid-template-columns:100px 1fr 40px}}
+.scale{display:flex;flex-wrap:wrap;gap:8px}
+.scale span{border:2px solid #111111;border-radius:8px;padding:4px 10px;font-weight:800;font-size:15px;background:#FFFFFF}
+.scale span.ap{background:#111111;color:#FFE11A}
+.scale span.tw{background:#E6E1CC}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid #111111;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.blueprint{border:3px solid #111111;border-radius:16px;background:#FFFFFF;overflow:hidden}
+.blueprint svg{display:block;width:100%;height:auto}
+.bp-legend{display:flex;flex-wrap:wrap;gap:18px;font-size:15px;font-weight:700}
+.bp-legend i{display:inline-block;width:28px;height:0;border-top:4px dashed #111111;vertical-align:middle;margin-right:8px}
+.bp-legend i.iv{border-top:4px solid #2E3192}
+.bp-legend i.ax{border-top:3px dashed #1E9C8C}
+.phones{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.phones figure{width:min(300px,100%);border-radius:28px;border-width:6px}
+.rhythm{overflow-x:auto;border:3px solid #111111;border-radius:16px;background:#FFFFFF}
+.rhythm svg{display:block;width:100%;max-width:700px;min-width:480px;height:auto;margin:0 auto}
+.scroll-hint{display:none;font-size:14px;font-weight:700;color:#4A4A40;margin-top:-20px}
+@media (max-width:560px){.scroll-hint{display:block}}
+details.more{border:3px solid #111111;border-radius:16px;background:#FFFFFF;padding:14px 18px}
+details.more summary{cursor:pointer;font-weight:800;font-size:17px}
+details.more .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:14px auto 0;max-width:620px}
+details.more figure img{border-bottom:3px solid #111111}
+.difflist li.g{background:#F4F0DC;font-size:13px;font-weight:900;letter-spacing:2px;display:block;padding:8px 16px}
 </style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
@@ -156,10 +179,11 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
     <nav aria-label="Глави" class="chips">
       <a href="#glava-1">1 · На око</a>
       <a href="#glava-2">2 · Уликите</a>
-      <a href="#glava-3">3 · Таблицата</a>
-      <a href="#glava-4">4 · Колко еднакви?</a>
-      <a href="#glava-5">5 · Какво е различно</a>
-      <a href="#glava-6">6 · Присъдата</a>
+      <a href="#glava-3">3 · Шрифтовете</a>
+      <a href="#glava-4">4 · Подредбата</a>
+      <a href="#glava-5">5 · Числата</a>
+      <a href="#glava-6">6 · Какво е различно</a>
+      <a href="#glava-7">7 · Присъдата</a>
       <a class="w" href="#pishtov">Пищов</a>
     </nav>
   </div>
@@ -188,7 +212,7 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
       </div>
       <div class="box-body">
         <p class="big">„Прилича“ още не е доказателство.</p>
-        <p>Много сайтове имат голямо заглавие и снимка в средата. Минималистичният стил на Apple се преподава в курсовете по уеб дизайн. Затова в следващата глава не гледаме картинки, а числа. Едно съвпадение може да е случайно. Седем точни съвпадения трудно са случайни.</p>
+        <p>Много сайтове имат голямо заглавие и снимка в средата. Минималистичният стил на Apple се преподава в курсовете по уеб дизайн. Затова в следващата глава не гледаме картинки, а числа. Едно съвпадение може да е случайно. Осем точни съвпадения трудно са случайни.</p>
       </div>
     </div>
   </div>
@@ -292,9 +316,135 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
   <div class="wrap">
     <div class="ch-head">
       <div class="ch-num">3</div>
-      <div><span class="ch-label">ГЛАВА 3</span><h2>Всичко в една таблица</h2></div>
+      <div><span class="ch-label">ГЛАВА 3</span><h2>Шрифтовете</h2></div>
     </div>
-    <p class="lead">Числата са прочетени от браузъра на 10 декември 2026 г. (екран 1440 × 900 пиксела) от началните страници на двата сайта.</p>
+    <p class="lead">Шрифтът е <b>различен</b>. Apple пише със SF Pro, свой собствен шрифт, който никой друг няма право да ползва за сайт. Ivkoni пише с Inter, безплатен шрифт, който най-често се ползва като заместител на SF Pro. Двата са от едно семейство: прави, чисти букви без засечки, направени за екран.</p>
+    <div class="slider">
+      <img src="./ivkoni-apple/slide-font-ivkoni.png" width="1200" height="420" alt="Същият текст, написан с шрифта Inter, който ползва Ivkoni" loading="lazy">
+      <img class="top" src="./ivkoni-apple/slide-font-apple.png" width="1200" height="420" alt="Текстът „Ivkoni Express.“, „Научи повече · Learn more“ и букви и цифри, написани с шрифта SF Pro Display на Apple" loading="lazy">
+      <span class="lbl l">APPLE</span><span class="lbl r">IVKONI</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Плъзнете, за да сравните: вляво Apple, вдясно Ivkoni">
+      <span class="line"></span><span class="knob" aria-hidden="true">⇔</span>
+    </div>
+    <div class="slider-cap"><span>← Apple</span><span>Ivkoni →</span></div>
+    <p style="font-size:16px;line-height:1.5;">Един и същ текст, един и същ размер и дебелина. Вляво е SF Pro (написан на apple.com), вдясно е Inter (написан на ivkoni-express.com). Плъзнете и вижте: Inter е по-широк. Заглавието излиза с <b>12% по-дълго</b>, редът с кирилица с 14%, малките латински букви с 8%. Буквите „a“, „g“, „1“ и „7“ са рисувани различно.</p>
+
+    <h3>Размерите на буквите</h3>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Тук е по-интересно. Всеки сайт има „стълбица“ от размери: заглавие, подзаглавие, текст, дребен текст. Ето стълбиците на двата сайта, в пиксели:</p>
+    <div class="method">
+      <span class="tag">APPLE.COM · 9 РАЗМЕРА</span>
+      <div class="scale"><span class="">56</span><span class="">40</span><span class="">34</span><span class="">28</span><span class="">24</span><span class="">21</span><span class="">17</span><span class="">14</span><span class="">12</span></div>
+      <span class="tag iv">IVKONI-EXPRESS.COM · 14 РАЗМЕРА</span>
+      <div class="scale"><span class="tw">72</span><span class="tw">60</span><span class="ap">56</span><span class="tw">48</span><span class="tw">36</span><span class="tw">24</span><span class="">22</span><span class="ap">21</span><span class="tw">20</span><span class="tw">18</span><span class="ap">17</span><span class="tw">16</span><span class="tw">14</span><span class="tw">12</span></div>
+      <div class="legend"><span style="font-weight:800">В реда на Ivkoni:</span><span><i style="background:#111111"></i>размер на Apple извън стандартните</span><span><i style="background:#E6E1CC"></i>стандартен размер от Tailwind (готов набор, с който е писан сайтът)</span><span><i style="background:#FFFFFF"></i>нито едното</span></div>
+      <p>10 от 14-те размера на Ivkoni са готовите стандартни стъпки на Tailwind, които получава всеки сайт, писан с него. Останалите 4 са избрани на ръка: 56, 22, 21 и 17. Три от тях, <b>56, 21 и 17, са точно размерите на Apple</b>: за голямото заглавие, за подзаглавието и за бутона. Тоест стандартните размери са оставени навсякъде, освен в началния екран и бутона, където са сменени с тези на Apple.</p>
+    </div>
+
+    <div class="method">
+      <span class="tag">ПЪЛНО СЪВПАДЕНИЕ НА ТЕКСТА</span>
+      <p>Проверихме всеки текст на началната страница на Ivkoni: размер, дебелина, разредка и височина на реда заедно. При <b>24 от 134 текста (18%)</b> и четирите съвпадат с някой стил на apple.com. Това са връзките в менюто, бутонът и целият долен край. Останалите 82% са различни.</p>
+      <div class="bars" role="img" aria-label="Текстове на Ivkoni: 24 от 134 съвпадат изцяло със стил на Apple">
+        <div class="bar hl"><span>Като Apple</span><span class="track"><span class="fill" style="width:17.9%"></span></span><b>24</b></div>
+        <div class="bar"><span>Различни</span><span class="track"><span class="fill" style="width:82.1%"></span></span><b>110</b></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="#FFE11A" stroke="#111111" stroke-width="3.5"/><path d="M26 15 V27 L33 31" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none"/></svg><span>ТЕХНИЧЕСКИ</span></div>
+      <div class="box-body">
+        <p class="big">Стиснатото заглавие.</p>
+        <p>Apple пише голямото заглавие почти без свиване на буквите (−0,005 от размера). Ivkoni го свива шест пъти повече (−0,03). Вероятно затова: Inter е по-широк и без свиването „Ivkoni Express.“ би излязло видимо по-дълго от заглавията на Apple. Apple също ползва два варианта на шрифта: SF Pro Text за дребен текст и SF Pro Display за едър. Ivkoni ползва един.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ГЛАВА 4 -->
+<section id="glava-4" class="chapter white">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num">4</div>
+      <div><span class="ch-label">ГЛАВА 4</span><h2>Подредбата</h2></div>
+    </div>
+    <p class="lead">Цветовете и размерите са едното. Другото е подредбата: къде стои всяко нещо на страницата. Измерихме я на три места: първия екран, телефона и цялата страница.</p>
+
+    <h3>Чертежът на първия екран</h3>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Измерихме къде точно стоят заглавието, подзаглавието, бутонът и снимката, в пиксели от долния край на менюто. После начертахме кутиите на двата сайта една върху друга.</p>
+    <div class="bp-legend"><span><i></i>Apple</span><span><i class="iv"></i>Ivkoni</span><span><i class="ax"></i>средата на екрана</span></div>
+    <div class="blueprint">
+      <svg viewBox="0 0 1440 800" role="img" aria-label="Чертеж на първия екран: черните пунктирани кутии са на Apple, сините на Ivkoni. Заглавието, подзаглавието и бутонът са на една ос и на 6 до 12 пиксела едно от друго, снимката при Ivkoni е 54 пиксела по-ниско и два пъти по-широка.">
+  <rect x="0" y="0" width="1440" height="44" fill="#FFFFFF"/><line x1="0" y1="44" x2="1440" y2="44" stroke="#BDBDB0" stroke-width="2"/>
+  <text x="20" y="30" font-family="Rubik, Arial, sans-serif" font-size="18" font-weight="800" fill="#4A4A40">МЕНЮ · 44 px и при двата</text>
+  <rect x="0" y="44" width="1440" height="723" fill="#F5F5F7"/>
+  <line x1="720" y1="44" x2="720" y2="800" stroke="#1E9C8C" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="732" y="790" font-family="Rubik, Arial, sans-serif" font-size="20" font-weight="800" fill="#1E9C8C">средата: x = 720 и при двата</text>
+  <rect x="637" y="108" width="167" height="42" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="12 8" rx="4"/><rect x="467" y="172" width="506" height="25" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="12 8" rx="4"/><rect x="576" y="215" width="131" height="44" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="12 8" rx="4"/><rect x="724" y="215" width="141" height="44" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="12 8" rx="4"/><rect x="482" y="287" width="476" height="413" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="12 8" rx="4"/>
+  <rect x="531" y="114" width="379" height="55" fill="#2E3192" fill-opacity="0.08" stroke="#2E3192" stroke-width="4" rx="4"/><rect x="478" y="183" width="484" height="21" fill="#2E3192" fill-opacity="0.08" stroke="#2E3192" stroke-width="4" rx="4"/><rect x="643" y="227" width="154" height="42" fill="#2E3192" fill-opacity="0.08" stroke="#2E3192" stroke-width="4" rx="4"/><rect x="167" y="341" width="1103" height="344" fill="#2E3192" fill-opacity="0.08" stroke="#2E3192" stroke-width="4" rx="4"/>
+  <line x1="0" y1="736" x2="1440" y2="736" stroke="#111111" stroke-width="3" stroke-dasharray="12 8"/>
+  <line x1="0" y1="767" x2="1440" y2="767" stroke="#2E3192" stroke-width="3"/>
+  <text x="20" y="726" font-family="Rubik, Arial, sans-serif" font-size="18" font-weight="800" fill="#111111">край на сивото: Apple</text>
+  <text x="20" y="757" font-family="Rubik, Arial, sans-serif" font-size="18" font-weight="800" fill="#2E3192">Ivkoni (+31 px)</text>
+  <text x="1428" y="140" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="22" font-weight="800" fill="#111111">заглавие +6</text><text x="1428" y="200" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="22" font-weight="800" fill="#111111">подзаглавие +11</text><text x="1428" y="250" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="22" font-weight="800" fill="#111111">бутон +12</text><text x="1428" y="520" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="22" font-weight="800" fill="#111111">снимка +54</text>
+</svg>
+    </div>
+    <div class="table-wrap">
+      <table style="min-width:520px">
+        <thead><tr><th>ОТ МЕНЮТО ДО…</th><th>APPLE</th><th>IVKONI</th><th>РАЗЛИКА</th></tr></thead>
+        <tbody><tr><td>Заглавие</td><td>64</td><td>70</td><td class="v near">+6</td></tr><tr><td>Подзаглавие</td><td>128</td><td>139</td><td class="v near">+11</td></tr><tr><td>Бутон</td><td>171</td><td>183</td><td class="v near">+12</td></tr><tr><td>Снимка на продукта</td><td>243</td><td>297</td><td class="v no">+54</td></tr><tr><td>Край на сивия фон</td><td>692</td><td>723</td><td class="v no">+31</td></tr><tr><td>Средна линия (от левия край)</td><td>720</td><td>720</td><td class="v yes">0</td></tr></tbody>
+      </table>
+    </div>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Всичко е подредено по една и съща средна линия. Заглавието, подзаглавието и бутонът са на <b>6 до 12 пиксела</b> от местата си при Apple: по-малко от височината на една буква. Снимката е по-ниско и два пъти по-широка, защото влакът е дълъг, а телефонът не. Ширината на съдържанието е 980 пиксела и при двата. За сравнение, нито един от контролните сайтове не започва така: Samsung, Stripe и Vercel са с текст отляво, а БДЖ започва с търсачка за разписания.</p>
+
+    <h3>На телефон</h3>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Същите два сайта на екран с ширина на телефон (390 пиксела):</p>
+    <div class="phones">
+      <figure><img src="./ivkoni-apple/mobile-apple.jpg" width="390" height="560" alt="apple.com на телефон: лого вляво, търсене, количка и меню вдясно, заглавие iPhone, подзаглавие, два бутона, снимка на телефони" loading="lazy"><figcaption><span class="tag">APPLE.COM</span></figcaption></figure>
+      <figure><img src="./ivkoni-apple/mobile-ivkoni.jpg" width="390" height="560" alt="ivkoni-express.com на телефон: лого вляво, търсене, език и меню вдясно, заглавие Ivkoni Express., подзаглавие, един бутон, снимка на влак" loading="lazy"><figcaption><span class="tag iv">IVKONI-EXPRESS.COM</span></figcaption></figure>
+    </div>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Редът е същият: лого вляво, иконки и меню вдясно, после заглавие, подзаглавие, бутон-хапче и продукт в средата. Тук обаче приликата е по-слаба улика: повечето сайтове на телефон слагат логото вляво и менюто вдясно. Менюто на Apple е 48 пиксела, на Ivkoni е 44.</p>
+
+    <h3>Цялата страница</h3>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Ето двете страници от горе до долу, в един мащаб, като ленти. Всяка лента е раздел от страницата с неговия цвят и височина в пиксели.</p>
+    <div class="rhythm" tabindex="0" aria-label="Диаграма, плъзга се настрани">
+      <svg viewBox="70 0 700 900" role="img" aria-label="Двете страници в един мащаб. Apple: меню, три плочки по 692 пиксела, шест половинки по 580, лента с видеа, долен край. Ivkoni: меню, начален екран 723, голям текст, тъмносин раздел с флота 2340, карти, тъмносиня карта, бял раздел, обратно броене, долен край.">
+  <text x="302" y="20" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-size="15" font-weight="900" fill="#111111">APPLE.COM</text>
+  <text x="542" y="20" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-size="15" font-weight="900" fill="#2E3192">IVKONI-EXPRESS.COM</text>
+  <rect x="230" y="30.0" width="144" height="4.4" fill="#FFFFFF" stroke="#BDBDB0" stroke-width="1"/><text x="220" y="37.2" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">меню</text><rect x="230" y="34.4" width="144" height="69.2" fill="#F5F5F7" stroke="#BDBDB0" stroke-width="1"/><text x="220" y="74.0" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">начален екран, 692</text><rect x="230" y="104.8" width="144" height="69.2" fill="#C9C2B8"/><text x="220" y="144.4" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">плочка, 692</text><rect x="230" y="175.2" width="144" height="69.2" fill="#F5F5F7" stroke="#BDBDB0" stroke-width="1"/><text x="220" y="214.8" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">плочка, 692</text><rect x="230" y="245.6" width="70" height="58.0" fill="#F5F5F7"/><rect x="304" y="245.6" width="70" height="58.0" fill="#1D1D1F"/><text x="220" y="332.6" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">6 половинки, по 580</text><rect x="230" y="304.8" width="70" height="58.0" fill="#F5F5F7"/><rect x="304" y="304.8" width="70" height="58.0" fill="#F5F5F7"/><rect x="230" y="364.0" width="70" height="58.0" fill="#F5F5F7"/><rect x="304" y="364.0" width="70" height="58.0" fill="#F5F5F7"/><rect x="230" y="423.2" width="144" height="95.7" fill="#F5F5F7" stroke="#BDBDB0" stroke-width="1"/><text x="220" y="476.1" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">лента с видеа</text><rect x="230" y="518.9" width="144" height="106.6" fill="#E8E8ED" stroke="#BDBDB0" stroke-width="1"/><text x="220" y="577.2" text-anchor="end" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">долен край</text><rect x="470" y="30.0" width="144" height="4.4" fill="#FFFFFF" stroke="#BDBDB0" stroke-width="1"/><text x="624" y="37.2" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">меню</text><rect x="470" y="34.4" width="144" height="72.3" fill="#F5F5F7" stroke="#BDBDB0" stroke-width="1"/><text x="624" y="75.5" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">начален екран, 723</text><rect x="470" y="106.7" width="144" height="79.8" fill="#FFFFFF" stroke="#BDBDB0" stroke-width="1"/><text x="624" y="151.6" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">голям текст, 798</text><rect x="470" y="186.5" width="144" height="234.0" fill="#05071A"/><text x="624" y="308.5" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">флотът, 2340</text><rect x="470" y="420.5" width="144" height="123.6" fill="#F5F5F7" stroke="#BDBDB0" stroke-width="1"/><text x="624" y="487.3" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">карти, 1236</text><rect x="470" y="544.1" width="144" height="77.3" fill="#05071A"/><text x="624" y="587.8" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">карта, 773</text><rect x="470" y="621.4" width="144" height="130.8" fill="#FFFFFF" stroke="#BDBDB0" stroke-width="1"/><text x="624" y="691.8" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">„през прозореца“, 1308</text><rect x="470" y="752.2" width="144" height="81.2" fill="#05071A"/><text x="624" y="797.8" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">обратно броене, 812</text><rect x="470" y="833.4" width="144" height="33.0" fill="#E8E8ED" stroke="#BDBDB0" stroke-width="1"/><text x="624" y="854.9" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="700" fill="#111111">долен край</text>
+  <path d="M378 69 H466" stroke="#0F6B2E" stroke-width="3"/><text x="424" y="63" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="900" fill="#0F6B2E">≈ еднакво</text>
+  <path d="M378 572 L466 850" stroke="#0F6B2E" stroke-width="3"/><text x="424" y="730" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="900" fill="#0F6B2E">≈ същият ред</text>
+  <text x="424" y="330" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-size="14" font-weight="900" fill="#B3261E">≠ различно</text>
+</svg>
+    </div>
+    <p class="scroll-hint">← плъзнете диаграмата настрани →</p>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Горе и долу си приличат: сив начален екран с почти една и съща височина и сив долен край със същия ред на нещата. Средата е съвсем различна. Apple редува еднакви плочки: три на цяла ширина по 692 пиксела и шест половинки по 580. Ivkoni има седем ленти с различна височина, от 723 до 2340 пиксела, които редуват бяло, сиво и тъмносиньо. Сравнихме и с продуктова страница на Apple (iPhone 18 Pro). Тя също не прилича на средата при Ivkoni.</p>
+    <details class="more">
+      <summary>Вижте истинските страници от горе до долу</summary>
+      <div class="thumbs">
+        <figure><img src="./ivkoni-apple/full-apple.jpg" width="300" height="1241" alt="Цялата начална страница на apple.com, смалена" loading="lazy"><figcaption><span class="tag">APPLE.COM</span></figcaption></figure>
+        <figure><img src="./ivkoni-apple/full-ivkoni.jpg" width="300" height="1742" alt="Цялата начална страница на ivkoni-express.com, смалена" loading="lazy"><figcaption><span class="tag iv">IVKONI-EXPRESS.COM</span></figcaption></figure>
+      </div>
+    </details>
+
+    <div class="box">
+      <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="28" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/><path d="M8 24 Q8 8 26 8 Q44 8 44 24 Q38 16 26 18 Q14 16 8 24 Z" fill="#111111"/><circle cx="20" cy="27" r="2.6" fill="#111111"/><circle cx="32" cy="27" r="2.6" fill="#111111"/><path d="M16 36 Q21 32 26 35 Q31 32 36 36 Q31 39 26 37 Q21 39 16 36 Z" fill="#111111"/></svg><span>ЗАПОМНЕТЕ</span></div>
+      <div class="box-body">
+        <p class="big">Взета е рамката, не цялата сграда.</p>
+        <p>Първото, което виждате (менюто и началният екран), и последното (долният край) са подредени като при Apple, почти до пиксел. Средата на страницата е подредена по свой начин.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ГЛАВА 5 -->
+<section id="glava-5" class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num">5</div>
+      <div><span class="ch-label">ГЛАВА 5</span><h2>Числата</h2></div>
+    </div>
+    <p class="lead">Дотук видяхте уликите една по една. Тук са събрани и премерени заедно: първо всичко в една таблица, после два теста с контролна група.</p>
+    <h3>12 мерки една до друга</h3>
+    <p style="font-size:16px;line-height:1.5;">Прочетени от браузъра на 10 декември 2026 г., на екран 1440 × 900 пиксела, от началните страници на двата сайта.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>КАКВО</th><th>APPLE.COM</th><th>IVKONI-EXPRESS.COM</th><th>СЪВПАДА?</th></tr></thead>
@@ -329,20 +479,12 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
         <p>Логото, цветът на бутона и шрифтът са сменени, защото личат веднага. Сивото, дебелината на менюто, отстоянията в бутона и размерите в долния край са оставени точно както са при Apple. Така изглежда сайт, построен с apple.com отворен в съседния прозорец.</p>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ГЛАВА 4 -->
-<section id="glava-4" class="chapter white">
-  <div class="wrap">
-    <div class="ch-head">
-      <div class="ch-num">4</div>
-      <div><span class="ch-label">ГЛАВА 4</span><h2>Колко еднакви са? Измерено</h2></div>
-    </div>
-    <p class="lead">„Много си приличат“ е мнение. За да стане число, мерим по три начина и сравняваме с контролна група: четири други сайта, които никой не обвинява в копиране. Ако Ivkoni прилича на Apple колкото тях, няма нищо особено. Ако прилича много повече, има.</p>
+    <h3>Сравнение с контролна група</h3>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">„Много си приличат“ е мнение. За да стане число, сравняваме и с четири други сайта, които никой не обвинява в копиране: БДЖ, Samsung, Stripe и Vercel. Ако Ivkoni прилича на Apple колкото тях, няма нищо особено. Ако прилича много повече, има.</p>
 
     <div class="method">
-      <span class="tag">МЕТОД 1 · ПРЪСТОВ ОТПЕЧАТЪК</span>
+      <span class="tag">ТЕСТ 1 · ПРЪСТОВ ОТПЕЧАТЪК</span>
       <h3>Колко от „личните“ стойности на Apple има всеки сайт</h3>
       <p>Прочетохме всички стойности, които ползва всеки сайт: цветове, размери на шрифта, отстояния, заобляния, височина на менюто. От стойностите на apple.com оставихме само тези, които <b>не ползва никой</b> от другите сравнявани сайтове. Това са пръстовите отпечатъци на Apple: между 83 и 93 стойности. После преброихме колко от тях има всеки сайт.</p>
       <div class="bars" role="img" aria-label="Отличителни стойности на Apple, открити във всеки сайт: Ivkoni 11, Samsung 4, БДЖ 1, Stripe 1, Vercel 1">
@@ -356,7 +498,7 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
     </div>
 
     <div class="method">
-      <span class="tag">МЕТОД 2 · ОКОТО НА ЛАБОРАНТА</span>
+      <span class="tag">ТЕСТ 2 · ОКОТО НА ЛАБОРАНТА</span>
       <h3>Колко различни са цветовете за човешкото око</h3>
       <p>Учените мерят разликата между два цвята с числото <b>ΔE</b> (формулата CIEDE2000). Под 1 окото не вижда разлика. Около 2 я забелязва само обучено око. Над 10 това са два различни цвята.</p>
       <div class="table-wrap">
@@ -374,17 +516,6 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
       <p><b>Резултат:</b> двата основни неутрални цвята са <b>идентични</b> (ΔE = 0), а не просто подобни. Цветът на марката е сменен.</p>
     </div>
 
-    <div class="method">
-      <span class="tag">МЕТОД 3 · ЛИНИЙКАТА</span>
-      <h3>12 мерки една до друга</h3>
-      <p>От таблицата в глава 3: от 12 измерени свойства <b>8 съвпадат точно</b> (67%), 1 почти (менюто замъглява с 24 вместо 20 пиксела) и 3 са различни.</p>
-      <div class="bars" role="img" aria-label="От 12 свойства: 8 точно еднакви, 1 почти, 3 различни">
-        <div class="bar hl"><span>Точно еднакви</span><span class="track"><span class="fill" style="width:66.7%"></span></span><b>8</b></div>
-        <div class="bar"><span>Почти</span><span class="track"><span class="fill" style="width:8.3%;background:#C9A100"></span></span><b>1</b></div>
-        <div class="bar"><span>Различни</span><span class="track"><span class="fill" style="width:25.0%"></span></span><b>3</b></div>
-      </div>
-    </div>
-
     <div class="box">
       <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="#FFE11A" stroke="#111111" stroke-width="3.5"/><path d="M26 15 V27 L33 31" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none"/></svg><span>ТЕХНИЧЕСКИ</span></div>
       <div class="box-body">
@@ -397,38 +528,70 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
       <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="28" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/><path d="M8 24 Q8 8 26 8 Q44 8 44 24 Q38 16 26 18 Q14 16 8 24 Z" fill="#111111"/><circle cx="20" cy="27" r="2.6" fill="#111111"/><circle cx="32" cy="27" r="2.6" fill="#111111"/><path d="M16 36 Q21 32 26 35 Q31 32 36 36 Q31 39 26 37 Q21 39 16 36 Z" fill="#111111"/></svg><span>ЗАПОМНЕТЕ</span></div>
       <div class="box-body">
         <p class="big">Научното заключение: идентична рамка, различно съдържание.</p>
-        <p>Рамката на сайта (цветове, меню, бутон, долен край) съвпада с apple.com в 8 от 12 измерени свойства. Сайтът носи около 6 пъти повече отличителни стойности на Apple от контролната група. Двата основни цвята са неразличими за окото (ΔE = 0). Различно е съдържанието в рамката: шрифтът, цветът на марката, снимките и текстовете.</p>
+        <p>Рамката на сайта (цветове, меню, бутон, начален екран, долен край) съвпада с apple.com в 8 от 12 измерени свойства. Сайтът носи около 6 пъти повече отличителни стойности на Apple от контролната група. Двата основни цвята са неразличими за окото (ΔE = 0). Заглавието, подзаглавието и бутонът стоят на 6 до 12 пиксела от местата си при Apple. Различно е съдържанието в рамката: шрифтът, цветът на марката, снимките, текстовете и средата на страницата.</p>
         <p style="font-size:15px;color:#4A4A40;">Ограничения: контролната група е от четири сайта и мерим само началните страници към 10 декември 2026 г. Това е проверка, не лабораторно изследване. Изводът е ясен, но точното „6 пъти“ ще се промени при други контролни сайтове.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ГЛАВА 5 -->
-<section id="glava-5" class="chapter">
+<!-- ГЛАВА 6 -->
+<section id="glava-6" class="chapter white">
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-num">5</div>
-      <div><span class="ch-label">ГЛАВА 5</span><h2>Какво всъщност е различно</h2></div>
+      <div class="ch-num">6</div>
+      <div><span class="ch-label">ГЛАВА 6</span><h2>Какво всъщност е различно</h2></div>
     </div>
     <p class="lead">Честно е да кажем и какво <b>не</b> е копирано. Иначе това не е проверка, а заяждане. Ето всичко различно, което намерихме.</p>
     <ul class="difflist">
       <li class="h"><span>КАКВО</span><span>APPLE.COM</span><span>IVKONI-EXPRESS.COM</span></li>
-      <li><span>Шрифт</span><span>SF Pro, собствен шрифт на Apple</span><span>Inter, безплатен шрифт, който прилича на SF Pro</span></li>
-      <li><span>Цвят на бутона</span><span>синьо #0071E3</span><span>тъмносиньо #2E3192, от логото на Ivkoni</span></li>
-      <li><span>Бутони в началото</span><span>два: плътен „Learn more“ и с рамка „Shop iPhone“</span><span>един: плътен „Научи повече“</span></li>
+      <li class="g">ШРИФТ И ТЕКСТ</li>
+      <li><span>Шрифт</span><span>SF Pro, собствен шрифт на Apple, в два варианта (Text и Display)</span><span>Inter, безплатен шрифт, който прилича на SF Pro, в един вариант. С 8–14% по-широк</span></li>
+      <li><span>Размери на буквите</span><span>9 размера, основният текст е 17 пиксела</span><span>14 размера, 10 от тях стандартните на Tailwind. Основният текст е 16 пиксела</span></li>
       <li><span>Подзаглавие</span><span>28 пиксела, тъмно</span><span>21 пиксела, сиво (черно с 55% плътност)</span></li>
       <li><span>Разредка в заглавието</span><span>−0,28 пиксела</span><span>−1,68 пиксела, буквите са по-сбити</span></li>
+      <li class="g">ЦВЕТОВЕ</li>
+      <li><span>Цвят на бутона</span><span>синьо #0071E3</span><span>тъмносиньо #2E3192, от логото на Ivkoni</span></li>
+      <li><span>Тъмните раздели</span><span>черни (#000000) плочки за някои продукти</span><span>тъмносини (#05071A) раздели. Разлика ΔE 9,2, видима</span></li>
       <li><span>Замъгляване под менюто</span><span>20 пиксела</span><span>24 пиксела</span></li>
-      <li><span>Подредба на менюто</span><span>логото и 11 раздела, равномерно по цялата ширина, търсене и количка вдясно</span><span>логото вляво, 4 раздела в средата, търсене, телефон и език вдясно</span></li>
+      <li class="g">ПОДРЕДБА</li>
+      <li><span>Меню</span><span>логото и 11 раздела, равномерно по цялата ширина, търсене и количка вдясно</span><span>логото вляво, 4 раздела в средата, търсене, телефон и език вдясно</span></li>
+      <li><span>Бутони в началото</span><span>два: плътен „Learn more“ и с рамка „Shop iPhone“</span><span>един: плътен „Научи повече“</span></li>
+      <li><span>Снимката в началото</span><span>243 пиксела под менюто, 476 широка</span><span>297 пиксела под менюто, 1103 широка</span></li>
+      <li><span>Средата на страницата</span><span>3 плочки на цяла ширина по 692 пиксела и 6 половинки по 580</span><span>7 ленти от 723 до 2340 пиксела, бяло, сиво и тъмносиньо, текст отляво</span></li>
+      <li><span>Меню на телефон</span><span>48 пиксела</span><span>44 пиксела</span></li>
+      <li><span>Долният край</span><span>5 колони, десетки връзки, дълги правни бележки</span><span>3 колони, 9 връзки, една бележка за снимките</span></li>
+      <li class="g">СЪДЪРЖАНИЕ И КОД</li>
       <li><span>Логото</span><span>ябълката</span><span>собствено лого с влак</span></li>
       <li><span>Снимките</span><span>телефони, компютри, часовници</span><span>влакове, карта на България, региони</span></li>
-      <li><span>Тъмните раздели</span><span>черни (#000000) плочки за някои продукти</span><span>тъмносини (#05071A) раздели: флотът, картата, обратното броене. Разлика ΔE 9,2, видима</span></li>
       <li><span>Собствени елементи</span><span>—</span><span>обратно броене до 13 декември 2026 г., карта на маршрутите, карти „България през прозореца“</span></li>
-      <li><span>Долният край</span><span>5 колони, десетки връзки, дълги правни бележки</span><span>3 колони, 9 връзки, една бележка за снимките</span></li>
-      <li><span>Кодът</span><span>собствена система на Apple</span><span>Next.js. Не открихме парчета от кода на Apple, имена на техни файлове или класове</span></li>
       <li><span>Съдържанието</span><span>продажба на техника</span><span>влакове, разписания, контакти. Заети са само шаблонни изречения в долния край</span></li>
+      <li><span>Кодът</span><span>собствена система на Apple</span><span>Next.js. Не открихме парчета от кода на Apple, имена на техни файлове или класове</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- ГЛАВА 7 -->
+<section id="glava-7" class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num">7</div>
+      <div><span class="ch-label">ГЛАВА 7</span><h2>Присъдата</h2></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
+      <div style="transform:rotate(-4deg);border:6px solid #B3261E;border-radius:14px;padding:12px 22px;color:#B3261E;font-weight:900;font-size:clamp(32px,5vw,52px);letter-spacing:4px;line-height:1;text-align:center;">КОПИЕ<br><span style="font-size:15px;letter-spacing:2px;">НА ДИЗАЙНА, НЕ НА КОДА</span></div>
+      <p class="lead" style="flex:1 1 380px;">Да, ivkoni-express.com е направен по apple.com. Не по „стила на Apple“ изобщо, а по конкретния сайт: 8 от 12 мерки съвпадат до пиксел и до последната цифра на цвета, сайтът носи около 6 пъти повече отличителни стойности на Apple от другите сайтове, началният екран е подреден на същите места с разлика от 6 до 12 пиксела, а долният край е преведен изречение по изречение. Шрифтът, кодът, снимките, логото и средата на страницата обаче са техни. Това е копие на рамката и на дизайна, не на сайта.</p>
+    </div>
+    <div class="box">
+      <div class="box-icon">
+        <svg width="52" height="48" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 L45 41 H3 Z" fill="#FFE11A" stroke="#111111" stroke-width="4" stroke-linejoin="round"/><path d="M24 16 V28" stroke="#111111" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34.5" r="3" fill="#111111"/></svg>
+        <span>ВНИМАНИЕ</span>
+      </div>
+      <div class="box-body">
+        <p class="big">Копие не значи непременно нарушение.</p>
+        <p>Цветовете, размерите и отстоянията сами по себе си обикновено не са защитени. Защитени са логото, името, снимките и кодът, а точно те не са взети. Дали подражанието отива твърде далеч, решават юристи и съд, не тази страница. Тук само показваме откъде идва видът на сайта.</p>
+      </div>
+    </div>
     <div class="box">
       <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 6 Q40 6 40 20 Q40 29 32 34 V40 H20 V34 Q12 29 12 20 Q12 6 26 6 Z" fill="#FFE11A" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 45 H32" stroke="#111111" stroke-width="4" stroke-linecap="round"/></svg><span>СЪВЕТ</span></div>
       <div class="box-body">
@@ -444,30 +607,6 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
   </div>
 </section>
 
-<!-- ГЛАВА 6 -->
-<section id="glava-6" class="chapter white">
-  <div class="wrap">
-    <div class="ch-head">
-      <div class="ch-num">6</div>
-      <div><span class="ch-label">ГЛАВА 6</span><h2>Присъдата</h2></div>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
-      <div style="transform:rotate(-4deg);border:6px solid #B3261E;border-radius:14px;padding:12px 22px;color:#B3261E;font-weight:900;font-size:clamp(32px,5vw,52px);letter-spacing:4px;line-height:1;text-align:center;">КОПИЕ<br><span style="font-size:15px;letter-spacing:2px;">НА ДИЗАЙНА, НЕ НА КОДА</span></div>
-      <p class="lead" style="flex:1 1 380px;">Да, ivkoni-express.com е направен по apple.com. Не по „стила на Apple“ изобщо, а по конкретния сайт: 8 от 12 мерки съвпадат до пиксел и до последната цифра на цвета, сайтът носи около 6 пъти повече отличителни стойности на Apple от другите сайтове, а долният край е преведен изречение по изречение. Кодът, шрифтът, снимките и логото обаче са техни. Това е копие на дизайна, не на сайта.</p>
-    </div>
-    <div class="box">
-      <div class="box-icon">
-        <svg width="52" height="48" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 L45 41 H3 Z" fill="#FFE11A" stroke="#111111" stroke-width="4" stroke-linejoin="round"/><path d="M24 16 V28" stroke="#111111" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34.5" r="3" fill="#111111"/></svg>
-        <span>ВНИМАНИЕ</span>
-      </div>
-      <div class="box-body">
-        <p class="big">Копие не значи непременно нарушение.</p>
-        <p>Цветовете, размерите и отстоянията сами по себе си обикновено не са защитени. Защитени са логото, името, снимките и кодът, а точно те не са взети. Дали подражанието отива твърде далеч, решават юристи и съд, не тази страница. Тук само показваме откъде идва видът на сайта.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ПИЩОВ -->
 <section id="pishtov" style="background:#FFE11A;border-top:8px solid #111111;padding:56px 20px 64px;">
   <div class="wrap" style="gap:28px;">
@@ -477,15 +616,14 @@ ol.steps{margin:0;padding-left:22px;font-size:17px;line-height:1.6;display:flex;
       <p style="font-size:18px;font-weight:700;font-style:italic;">Всичко важно за 60 секунди</p>
     </div>
     <div class="cheat">
-      <div><span class="tag">ЦВЕТ НА ТЕКСТА</span><span class="num">#1D1D1F</span><p>Запазеният тъмносив на Apple. Същият при Ivkoni.</p></div>
-      <div><span class="tag">СИВ ФОН</span><span class="num">#F5F5F7</span><p>Фонът зад продуктите на Apple. Същият зад влака.</p></div>
+      <div><span class="tag">ЦВЕТОВЕ</span><span class="num">#1D1D1F · #F5F5F7</span><p>Текстът и сивото са точно като при Apple (ΔE = 0). Сменен е само цветът на бутона.</p></div>
       <div><span class="tag">МЕНЮ</span><span class="num">44 px</span><p>Матово стъкло, бяло 80%, връзки 12 px. Като при Apple.</p></div>
       <div><span class="tag">БУТОН</span><span class="num">11 × 21</span><p>„Learn more“ стана „Научи повече“. Сменен е само цветът.</p></div>
       <div><span class="tag">ДОЛЕН КРАЙ</span><span class="num">980 px</span><p>Същата ширина, същият шрифт 12/16, същите изречения на български.</p></div>
-      <div><span class="tag">РЕЗУЛТАТ</span><span class="num">8 от 12</span><p>точни съвпадения. Различни са шрифтът, цветът на бутона и разредката в заглавието.</p></div>
-      <div><span class="tag">ОТПЕЧАТЪК</span><span class="num">11 срещу 1,75</span><p>отличителни стойности на Apple: Ivkoni срещу средното за други сайтове. Около 6 пъти повече.</p></div>
-      <div><span class="tag">ЦВЕТОВЕ</span><span class="num">ΔE = 0</span><p>Текстът и фонът не се различават от тези на Apple. Бутонът е с ΔE 23, ясно различен.</p></div>
-      <div><span class="tag">ТЯХНО</span><span class="num">код, снимки, лого</span><p>Плюс шрифтът, цветът на марката и менюто. Не открихме взет код. Копиран е дизайнът.</p></div>
+      <div><span class="tag">ШРИФТ</span><span class="num">Inter ≠ SF Pro</span><p>Различен шрифт, но размерите 56, 21 и 17 са взети от Apple.</p></div>
+      <div><span class="tag">ПОДРЕДБА</span><span class="num">6–12 px</span><p>Толкова са далеч заглавието, подзаглавието и бутонът от местата им при Apple. Средата на страницата е различна.</p></div>
+      <div><span class="tag">ЧИСЛАТА</span><span class="num">8 от 12</span><p>мерки съвпадат точно. 11 отличителни стойности на Apple срещу средно 1,75 при други сайтове.</p></div>
+      <div><span class="tag">ТЯХНО</span><span class="num">код, снимки, лого</span><p>Плюс шрифтът, цветът на марката и средата на страницата. Копирана е рамката.</p></div>
     </div>
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
       <svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3 L41 37 H3 Z" fill="#111111" stroke="#111111" stroke-width="3" stroke-linejoin="round"/><path d="M22 14 V25" stroke="#FFE11A" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="31" r="2.6" fill="#FFE11A"/></svg>
