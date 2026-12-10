@@ -11,9 +11,15 @@ export const TOPICS = [
   { id: 'taxes', label: 'Данъци' },
   { id: 'sofia', label: 'София' },
   { id: 'state', label: 'Държавата' },
+  { id: 'web', label: 'Интернет' },
 ];
 
 export const ARTICLES = [
+  {
+    id: 'ivkoni-apple', topic: 'web', date: '2026-12-10', href: './ivkoni-apple-for-dummies.html',
+    title: 'Дизайн копие', big: '8 от 12', bigNote: 'мерки съвпадат с apple.com',
+    dek: 'Сайтът на Ivkoni Express и apple.com, премерени един до друг: същите цветове, меню, бутон и долен край. Какво е взето от Apple и какво е тяхно.',
+  },
   {
     id: 'taxes-2027', topic: 'taxes', date: '2026-12-08', href: '#/taxes-2027',
     title: 'Данъци', big: '34,7%', bigNote: 'от заплатата до тавана; с фирма по-малко',
