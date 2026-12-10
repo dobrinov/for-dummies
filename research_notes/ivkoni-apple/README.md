@@ -30,3 +30,16 @@ Behind public/ivkoni-apple-for-dummies.html.
 - rhythm.py: band detection from the screenshot's dominant colour per row. Too noisy (photos and tile gaps), so the page diagram uses the DOM blocks instead.
 - Phone (390px): same order on both. Apple's nav is 48px, Ivkoni's 44px. Logo left and menu right is common on phones, so this is weak evidence.
 - Controls for the centred hero: Samsung, Stripe and Vercel put the hero text on the left, and BDZ starts with a timetable search.
+
+## Image comparison percentages (chapter 6, "Колко процента са еднакви?")
+
+Captured at 1440px with banners removed (declutter.js). Regions compared: the first screen below the nav (691px), the 44px nav strip and the bottom 110px of the page. Apple is compared with Ivkoni and with the 4 control sites.
+
+| Tool | Hero: Ivkoni (controls) | Nav | Bottom |
+|---|---|---|---|
+| pixelmatch 7, threshold 0.1 (pm.mjs) | 72% (47–83) | 96.1% (40–95.5) | 95% (4–98) |
+| ImageMagick compare -metric AE | 86% (70–88) | 97% (56–92) | 97% (30–97) |
+| SSIM, 7×7 window (ssim3.py) | 72% (50–81) | 82% (43–77) | 72% (30–84) |
+| Content overlap, 3px tolerance (content.py) | 61% (15–35) | 46% (4–19) | 39% (0–22) |
+
+Pixel-equality tools mostly measure shared empty background, so Vercel scores as high as Ivkoni. Content overlap ignores the dominant background colour and asks whether the non-background pixels sit in the same places; that one separates Ivkoni from every control. overlay.py makes the diff and overlap images used on the page. Raw numbers in results.txt.

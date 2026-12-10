@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const require = createRequire('/private/tmp/claude-502/s/407710358998/scratchpad/tools/package.json');
+const { PNG } = require('pngjs'); const pixelmatch = require('pixelmatch').default || require('pixelmatch');
+const [a, b, out, thr] = process.argv.slice(2);
+const A = PNG.sync.read(fs.readFileSync(a)), B = PNG.sync.read(fs.readFileSync(b));
+const { width, height } = A; const diff = new PNG({ width, height });
+const n = pixelmatch(A.data, B.data, diff.data, width, height, { threshold: Number(thr ?? 0.1), alpha: 0.25, diffColor: [214, 40, 40] });
+if (out && out !== '-') fs.writeFileSync(out, PNG.sync.write(diff));
+console.log((100 * (1 - n / (width * height))).toFixed(1));

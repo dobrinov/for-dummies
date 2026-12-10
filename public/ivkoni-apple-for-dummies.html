@@ -85,7 +85,7 @@ tr:last-child td{border-bottom:0}
 .quote div{border-left:6px solid #111111;padding:6px 0 6px 14px;font-size:17px;line-height:1.5}
 .quote div.iv{border-color:#2E3192}
 .quote small{display:block;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:4px}
-.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .cheat div{background:#FFFFFF;border:4px solid #111111;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
 .cheat .num{font-size:34px;font-weight:900;line-height:1.05;letter-spacing:-1px}
 .cheat p{font-size:15px;line-height:1.45}
@@ -145,6 +145,8 @@ details.more{border:3px solid #111111;border-radius:16px;background:#FFFFFF;padd
 details.more summary{cursor:pointer;font-weight:800;font-size:17px}
 details.more .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:14px auto 0;max-width:620px}
 details.more figure img{border-bottom:3px solid #111111}
+.pair2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.pair2{grid-template-columns:1fr}}
 .difflist li.g{background:#F4F0DC;font-size:13px;font-weight:900;letter-spacing:2px;display:block;padding:8px 16px}
 </style>
 <!-- Privacy-friendly analytics by Plausible -->
@@ -182,8 +184,9 @@ details.more figure img{border-bottom:3px solid #111111}
       <a href="#glava-3">3 · Шрифтовете</a>
       <a href="#glava-4">4 · Подредбата</a>
       <a href="#glava-5">5 · Числата</a>
-      <a href="#glava-6">6 · Какво е различно</a>
-      <a href="#glava-7">7 · Присъдата</a>
+      <a href="#glava-6">6 · Колко процента?</a>
+      <a href="#glava-7">7 · Какво е различно</a>
+      <a href="#glava-8">8 · Присъдата</a>
       <a class="w" href="#pishtov">Пищов</a>
     </nav>
   </div>
@@ -516,22 +519,6 @@ details.more figure img{border-bottom:3px solid #111111}
       <p><b>Резултат:</b> двата основни неутрални цвята са <b>идентични</b> (ΔE = 0), а не просто подобни. Цветът на марката е сменен.</p>
     </div>
 
-    <div class="box">
-      <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="#FFE11A" stroke="#111111" stroke-width="3.5"/><path d="M26 15 V27 L33 31" stroke="#111111" stroke-width="4" stroke-linecap="round" fill="none"/></svg><span>ТЕХНИЧЕСКИ</span></div>
-      <div class="box-body">
-        <p class="big">Защо не сравнихме картинките пиксел по пиксел?</p>
-        <p>Опитахме. Мярката SSIM дава 0,63 за началните екрани на Apple и Ivkoni, но и 0,67 за Vercel, който изобщо не прилича на Apple. Снимките са различни (телефон срещу влак), а празните бели площи вдигат оценката на всеки минималистичен сайт. Сравнението пиксел по пиксел мери „колко бяло има“, не „откъде е взет дизайнът“. Затова не го ползваме като доказателство и мерим стойностите в кода.</p>
-      </div>
-    </div>
-
-    <div class="box">
-      <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="28" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/><path d="M8 24 Q8 8 26 8 Q44 8 44 24 Q38 16 26 18 Q14 16 8 24 Z" fill="#111111"/><circle cx="20" cy="27" r="2.6" fill="#111111"/><circle cx="32" cy="27" r="2.6" fill="#111111"/><path d="M16 36 Q21 32 26 35 Q31 32 36 36 Q31 39 26 37 Q21 39 16 36 Z" fill="#111111"/></svg><span>ЗАПОМНЕТЕ</span></div>
-      <div class="box-body">
-        <p class="big">Научното заключение: идентична рамка, различно съдържание.</p>
-        <p>Рамката на сайта (цветове, меню, бутон, начален екран, долен край) съвпада с apple.com в 8 от 12 измерени свойства. Сайтът носи около 6 пъти повече отличителни стойности на Apple от контролната група. Двата основни цвята са неразличими за окото (ΔE = 0). Заглавието, подзаглавието и бутонът стоят на 6 до 12 пиксела от местата си при Apple. Различно е съдържанието в рамката: шрифтът, цветът на марката, снимките, текстовете и средата на страницата.</p>
-        <p style="font-size:15px;color:#4A4A40;">Ограничения: контролната група е от четири сайта и мерим само началните страници към 10 декември 2026 г. Това е проверка, не лабораторно изследване. Изводът е ясен, но точното „6 пъти“ ще се промени при други контролни сайтове.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -540,7 +527,67 @@ details.more figure img{border-bottom:3px solid #111111}
   <div class="wrap">
     <div class="ch-head">
       <div class="ch-num">6</div>
-      <div><span class="ch-label">ГЛАВА 6</span><h2>Какво всъщност е различно</h2></div>
+      <div><span class="ch-label">ГЛАВА 6</span><h2>Колко процента са еднакви?</h2></div>
+    </div>
+    <p class="lead">Дадохме снимките на екрана на програми, които сравняват картинки и казват „толкова процента са еднакви“. Сравнихме три парчета: първия екран под менюто, лентата с менюто и най-долната лента на страницата. Всеки път сравнихме с Apple и Ivkoni, и четирите контролни сайта.</p>
+
+    <div class="cheat" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div><span class="tag">PIXELMATCH</span><p>Ползва се за автоматични тестове на сайтове. Брои пикселите, които изглеждат еднакво за окото.</p></div>
+      <div><span class="tag">IMAGEMAGICK</span><p>Класическа програма за картинки. Брои пикселите, които са съвсем еднакви.</p></div>
+      <div><span class="tag">SSIM</span><p>Научна мярка, която сравнява форми и контури, а не отделни пиксели.</p></div>
+      <div><span class="tag">НАРИСУВАНОТО</span><p>Нашият тест: маха празния фон и гледа дали текстът, бутоните и снимките са на същите места (с толерантност 3 пиксела).</p></div>
+    </div>
+
+    <h3>Резултатите</h3>
+    <div class="table-wrap">
+      <table style="min-width:720px">
+        <thead><tr><th>ПРОГРАМА</th><th>ПЪРВИЯТ ЕКРАН</th><th>МЕНЮТО</th><th>НАЙ-ДОЛУ</th></tr></thead>
+        <tbody><tr><td><b>pixelmatch: еднакви пиксели</b></td><td><b>72%</b><br><small>другите: 47–83%<br>място: 3-то</small></td><td><b>96,1%</b><br><small>другите: 40–95,5%<br>място: 1-во</small></td><td><b>95%</b><br><small>другите: 4–98%<br>място: 3-то</small></td></tr><tr><td><b>ImageMagick: съвсем еднакви пиксели</b></td><td><b>86%</b><br><small>другите: 70–88%<br>място: 2-ро</small></td><td><b>97%</b><br><small>другите: 56–92%<br>място: 1-во</small></td><td><b>97%</b><br><small>другите: 30–97%<br>място: 1-во, наравно с Vercel</small></td></tr><tr><td><b>SSIM: прилика по форма</b></td><td><b>72%</b><br><small>другите: 50–81%<br>място: 2-ро</small></td><td><b>82%</b><br><small>другите: 43–77%<br>място: 1-во</small></td><td><b>72%</b><br><small>другите: 30–84%<br>място: 3-то</small></td></tr><tr style="background:#FFF6C2"><td><b>Съвпадение на нарисуваното</b></td><td><b>61%</b><br><small>другите: 15–35%<br>място: 1-во</small></td><td><b>46%</b><br><small>другите: 4–19%<br>място: 1-во</small></td><td><b>39%</b><br><small>другите: 0–22%<br>място: 1-во</small></td></tr></tbody>
+      </table>
+    </div>
+    <p style="font-size:16px;line-height:1.5;">Голямото число е колко еднакво е Ivkoni с Apple. Под него: колко еднакви с Apple са четирите контролни сайта и на кое място от петте е Ivkoni.</p>
+
+    <div class="box">
+      <div class="box-icon"><svg width="52" height="48" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 L45 41 H3 Z" fill="#FFE11A" stroke="#111111" stroke-width="4" stroke-linejoin="round"/><path d="M24 16 V28" stroke="#111111" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="34.5" r="3" fill="#111111"/></svg><span>ВНИМАНИЕ</span></div>
+      <div class="box-body">
+        <p class="big">„97% еднакви пиксели“ звучи като доказателство. Не е.</p>
+        <p>Първите три програми казват, че Ivkoni е 72–97% еднакъв с Apple. Само че Vercel, който изобщо не прилича на Apple, излиза 74–98% еднакъв. Причината: и двата сайта са главно празен светъл фон, а празното винаги съвпада с празното. Тези програми са направени да хващат малки промени в един и същ сайт, не да сравняват два различни сайта.</p>
+      </div>
+    </div>
+
+    <h3>Какво виждат програмите</h3>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Първите две картинки: pixelmatch оцветява в червено всеки пиксел, който е различен. Следващите две: нашият тест. Черното е само при Apple, синьото само при другия сайт, а <b style="color:#0F8C3C">зеленото е там, където и двата имат нещо на едно и също място</b>.</p>
+    <div class="pair pair2">
+      <figure><img src="./ivkoni-apple/pixeldiff-hero-ivkoni.jpg" width="1000" height="480" alt="Червено навсякъде, където първият екран на Ivkoni се различава от този на Apple: снимката и текстовете" loading="lazy"><figcaption><span class="tag iv">APPLE И IVKONI</span><br>pixelmatch: 72% еднакви</figcaption></figure>
+      <figure><img src="./ivkoni-apple/pixeldiff-hero-vercel.jpg" width="1000" height="480" alt="Червено навсякъде, където първият екран на Vercel се различава от този на Apple" loading="lazy"><figcaption><span class="tag">APPLE И VERCEL (КОНТРОЛА)</span><br>pixelmatch: 83% еднакви</figcaption></figure>
+      <figure><img src="./ivkoni-apple/overlap-hero-ivkoni.png" width="1000" height="480" alt="Зелено, където Apple и Ivkoni имат нещо на едно и също място: заглавието, подзаглавието, бутона и средата на снимката" loading="lazy"><figcaption><span class="tag iv">APPLE И IVKONI</span><br>нарисуваното съвпада: 61%</figcaption></figure>
+      <figure><img src="./ivkoni-apple/overlap-hero-vercel.png" width="1000" height="480" alt="Почти няма зелено: Vercel има текст отляво и триъгълник в средата, Apple има текст и телефони в средата" loading="lazy"><figcaption><span class="tag">APPLE И VERCEL (КОНТРОЛА)</span><br>нарисуваното съвпада: 26%</figcaption></figure>
+    </div>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Червените картинки изглеждат почти еднакво: при Ivkoni и при Vercel всичко нарисувано е различно, а празното е същото. По тях не може да се каже кой сайт прилича на Apple. Зелените вече казват: при Ivkoni заглавието, подзаглавието, бутонът и продуктът стоят върху тези на Apple. При Vercel почти нищо не съвпада.</p>
+
+    <h3>Тестът, който различава</h3>
+    <div class="method" style="gap:8px"><span class="tag">ПЪРВИЯТ ЕКРАН · НАРИСУВАНОТО НА СЪЩОТО МЯСТО</span><div class="bars" role="img" aria-label="Първият екран: Ivkoni 61%, Samsung 35%, БДЖ 26%, Vercel 26%, Stripe 15%"><div class="bar hl"><span>Ivkoni Express</span><span class="track"><span class="fill" style="width:61%"></span></span><b>61%</b></div><div class="bar"><span>Samsung</span><span class="track"><span class="fill" style="width:35%"></span></span><b>35%</b></div><div class="bar"><span>БДЖ</span><span class="track"><span class="fill" style="width:26%"></span></span><b>26%</b></div><div class="bar"><span>Vercel</span><span class="track"><span class="fill" style="width:26%"></span></span><b>26%</b></div><div class="bar"><span>Stripe</span><span class="track"><span class="fill" style="width:15%"></span></span><b>15%</b></div></div></div>
+    <div class="method" style="gap:8px"><span class="tag">МЕНЮТО</span><div class="bars" role="img" aria-label="Менюто: Ivkoni 46%, Stripe 19%, Samsung 18%, БДЖ 5%, Vercel 4%"><div class="bar hl"><span>Ivkoni Express</span><span class="track"><span class="fill" style="width:46%"></span></span><b>46%</b></div><div class="bar"><span>Stripe</span><span class="track"><span class="fill" style="width:19%"></span></span><b>19%</b></div><div class="bar"><span>Samsung</span><span class="track"><span class="fill" style="width:18%"></span></span><b>18%</b></div><div class="bar"><span>БДЖ</span><span class="track"><span class="fill" style="width:5%"></span></span><b>5%</b></div><div class="bar"><span>Vercel</span><span class="track"><span class="fill" style="width:4%"></span></span><b>4%</b></div></div></div>
+    <div class="method" style="gap:8px"><span class="tag">НАЙ-ДОЛНАТА ЛЕНТА</span><div class="bars" role="img" aria-label="Най-долната лента: Ivkoni 39%, БДЖ 22%, Samsung 22%, Stripe 2%, Vercel 0%"><div class="bar hl"><span>Ivkoni Express</span><span class="track"><span class="fill" style="width:39%"></span></span><b>39%</b></div><div class="bar"><span>БДЖ</span><span class="track"><span class="fill" style="width:22%"></span></span><b>22%</b></div><div class="bar"><span>Samsung</span><span class="track"><span class="fill" style="width:22%"></span></span><b>22%</b></div><div class="bar"><span>Stripe</span><span class="track"><span class="fill" style="width:2%"></span></span><b>2%</b></div><div class="bar"><span>Vercel</span><span class="track"><span class="fill" style="width:0%"></span></span><b>0%</b></div></div></div>
+    <p style="font-size:18px;line-height:1.55;max-width:820px;">Тук Ivkoni е първи и в трите парчета, и то с голяма разлика: около <b>2,4 пъти</b> повече съвпадение от средното за другите на първия екран, <b>4 пъти</b> в менюто и <b>3,4 пъти</b> най-долу. Менюто не е по-високо, защото Apple има 11 раздела по цялата ширина, а Ivkoni 4 в средата.</p>
+
+    <div class="box">
+      <div class="box-icon"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="28" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/><path d="M8 24 Q8 8 26 8 Q44 8 44 24 Q38 16 26 18 Q14 16 8 24 Z" fill="#111111"/><circle cx="20" cy="27" r="2.6" fill="#111111"/><circle cx="32" cy="27" r="2.6" fill="#111111"/><path d="M16 36 Q21 32 26 35 Q31 32 36 36 Q31 39 26 37 Q21 39 16 36 Z" fill="#111111"/></svg><span>ЗАПОМНЕТЕ</span></div>
+      <div class="box-body">
+        <p class="big">Научното заключение: идентична рамка, различно съдържание.</p>
+        <p>Еднакви пиксели: 72–97%, но толкова излизат и сайтове, които не приличат на Apple. Затова това число не доказва нищо. Нарисуваното на същите места: 61% на първия екран (другите 15–35%), 46% в менюто (другите 4–19%) и 39% най-долу (другите 0–22%). В кода 8 от 12 мерки съвпадат точно, а отличителните стойности на Apple са около 6 пъти повече, отколкото при другите. Различни са шрифтът, цветът на марката, снимките, текстовете и средата на страницата.</p>
+        <p style="font-size:15px;color:#4A4A40;">Ограничения: контролната група е от четири сайта, сравняваме само началните страници към 10 декември 2026 г., а картинките са на екран 1440 пиксела. Това е проверка, не лабораторно изследване. Изводът е ясен, но точните числа ще се променят при други сайтове и екрани.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ГЛАВА 7 -->
+<section id="glava-7" class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num">7</div>
+      <div><span class="ch-label">ГЛАВА 7</span><h2>Какво всъщност е различно</h2></div>
     </div>
     <p class="lead">Честно е да кажем и какво <b>не</b> е копирано. Иначе това не е проверка, а заяждане. Ето всичко различно, което намерихме.</p>
     <ul class="difflist">
@@ -571,16 +618,16 @@ details.more figure img{border-bottom:3px solid #111111}
   </div>
 </section>
 
-<!-- ГЛАВА 7 -->
-<section id="glava-7" class="chapter">
+<!-- ГЛАВА 8 -->
+<section id="glava-8" class="chapter white">
   <div class="wrap">
     <div class="ch-head">
-      <div class="ch-num">7</div>
-      <div><span class="ch-label">ГЛАВА 7</span><h2>Присъдата</h2></div>
+      <div class="ch-num">8</div>
+      <div><span class="ch-label">ГЛАВА 8</span><h2>Присъдата</h2></div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
       <div style="transform:rotate(-4deg);border:6px solid #B3261E;border-radius:14px;padding:12px 22px;color:#B3261E;font-weight:900;font-size:clamp(32px,5vw,52px);letter-spacing:4px;line-height:1;text-align:center;">КОПИЕ<br><span style="font-size:15px;letter-spacing:2px;">НА ДИЗАЙНА, НЕ НА КОДА</span></div>
-      <p class="lead" style="flex:1 1 380px;">Да, ivkoni-express.com е направен по apple.com. Не по „стила на Apple“ изобщо, а по конкретния сайт: 8 от 12 мерки съвпадат до пиксел и до последната цифра на цвета, сайтът носи около 6 пъти повече отличителни стойности на Apple от другите сайтове, началният екран е подреден на същите места с разлика от 6 до 12 пиксела, а долният край е преведен изречение по изречение. Шрифтът, кодът, снимките, логото и средата на страницата обаче са техни. Това е копие на рамката и на дизайна, не на сайта.</p>
+      <p class="lead" style="flex:1 1 380px;">Да, ivkoni-express.com е направен по apple.com. Не по „стила на Apple“ изобщо, а по конкретния сайт: 8 от 12 мерки съвпадат до пиксел и до последната цифра на цвета, сайтът носи около 6 пъти повече отличителни стойности на Apple от другите сайтове, началният екран е подреден на същите места с разлика от 6 до 12 пиксела (61% от нарисуваното съвпада, при другите сайтове 15–35%), а долният край е преведен изречение по изречение. Шрифтът, кодът, снимките, логото и средата на страницата обаче са техни. Това е копие на рамката и на дизайна, не на сайта.</p>
     </div>
     <div class="box">
       <div class="box-icon">
@@ -623,6 +670,7 @@ details.more figure img{border-bottom:3px solid #111111}
       <div><span class="tag">ШРИФТ</span><span class="num">Inter ≠ SF Pro</span><p>Различен шрифт, но размерите 56, 21 и 17 са взети от Apple.</p></div>
       <div><span class="tag">ПОДРЕДБА</span><span class="num">6–12 px</span><p>Толкова са далеч заглавието, подзаглавието и бутонът от местата им при Apple. Средата на страницата е различна.</p></div>
       <div><span class="tag">ЧИСЛАТА</span><span class="num">8 от 12</span><p>мерки съвпадат точно. 11 отличителни стойности на Apple срещу средно 1,75 при други сайтове.</p></div>
+      <div><span class="tag">ПРОЦЕНТИ</span><span class="num">61%</span><p>от нарисуваното на първия екран е на същите места като при Apple. При другите сайтове: 15–35%. „Еднакви пиксели“ не е мярка: и Vercel излиза 83%.</p></div>
       <div><span class="tag">ТЯХНО</span><span class="num">код, снимки, лого</span><p>Плюс шрифтът, цветът на марката и средата на страницата. Копирана е рамката.</p></div>
     </div>
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
@@ -634,7 +682,7 @@ details.more figure img{border-bottom:3px solid #111111}
 
 <footer style="background:#111111;color:#FFFFFF;padding:32px 20px 40px;">
   <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.55;">
-    <p><b style="color:#FFE11A;">Източници:</b> <a style="color:#FFFFFF;" href="https://ivkoni-express.com/" rel="nofollow">ivkoni-express.com</a> и <a style="color:#FFFFFF;" href="https://www.apple.com/" rel="nofollow">apple.com</a>, началните страници, прочетени в Chrome на 10 декември 2026 г. Снимките на екрана са направени тогава и са показани само за сравнение. Контролна група: bdz.bg, samsung.com/bg, stripe.com и vercel.com. store.google.com отпадна, защото показа само екран за бисквитки.</p>
+    <p><b style="color:#FFE11A;">Източници:</b> <a style="color:#FFFFFF;" href="https://ivkoni-express.com/" rel="nofollow">ivkoni-express.com</a> и <a style="color:#FFFFFF;" href="https://www.apple.com/" rel="nofollow">apple.com</a>, началните страници, прочетени в Chrome на 10 декември 2026 г. Снимките на екрана са направени тогава и са показани само за сравнение. Контролна група: bdz.bg, samsung.com/bg, stripe.com и vercel.com. Картинките са сравнени с pixelmatch 7 (праг 0,1), ImageMagick 7.1 (compare -metric AE) и SSIM (прозорец 7 × 7). store.google.com отпадна, защото показа само екран за бисквитки.</p>
     <p style="color:#BDBDB0;">Apple и Ivkoni Express са марки на собствениците си. Тази страница не е свързана с никоя от двете компании, нито с Wiley, издателя на книгите „For Dummies“.</p>
     <a class="back" href="./">← stuff for dummies</a>
   </div>

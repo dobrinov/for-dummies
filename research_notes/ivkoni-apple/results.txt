@@ -1,0 +1,15 @@
+hero ivkoni pixelmatch=73.7% exact=86.6% fuzz5=86.8% ssim_raw=8749.27
+hero bdz pixelmatch=46.9% exact=68.7% fuzz5=70.1% ssim_raw=17130.4
+hero samsung pixelmatch=75.1% exact=84.8% fuzz5=87.3% ssim_raw=10294.8
+hero stripe pixelmatch=52.4% exact=79.4% fuzz5=81.4% ssim_raw=10386.4
+hero vercel pixelmatch=83.9% exact=88.5% fuzz5=90.0% ssim_raw=6628.1
+nav ivkoni pixelmatch=96.1% exact=97.0% fuzz5=97.0% ssim_raw=6181.41
+nav bdz pixelmatch=40.1% exact=55.6% fuzz5=55.7% ssim_raw=19505.4
+nav samsung pixelmatch=95.5% exact=91.2% fuzz5=93.3% ssim_raw=7503.07
+nav stripe pixelmatch=46.3% exact=81.0% fuzz5=81.2% ssim_raw=11367.6
+nav vercel pixelmatch=93.9% exact=92.3% fuzz5=94.0% ssim_raw=9098.36
+foot ivkoni pixelmatch=95.4% exact=96.9% fuzz5=97.0% ssim_raw=9499.53
+foot bdz pixelmatch=3.5% exact=30.3% fuzz5=30.3% ssim_raw=21963.5
+foot samsung pixelmatch=53.5% exact=82.8% fuzz5=84.1% ssim_raw=14114.3
+foot stripe pixelmatch=96.1% exact=95.5% fuzz5=97.3% ssim_raw=6636.14
+foot vercel pixelmatch=97.5% exact=96.9% fuzz5=98.5% ssim_raw=5270.18
