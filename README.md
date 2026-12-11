@@ -69,7 +69,9 @@ src/
 **Само от общите класове** в `src/guide.css`: `.d-hero` (с `.d-mark` и `.g-stamp`), `.d-intro`, `.d-chapter`
 и `.d-ch-head`, каретата `.d-box.is-remember|is-warning|is-tech|is-tip`, `.d-stat`, `.d-glossary`, пищов `.d-cheat`,
 `.g-sources` и бележки `.g-ref`. „for dummies“ е винаги в Ruslan Display (`.d-mark`, `.d-mark-inline`).
-Собствен CSS — само за графики и калкулатори. Каталогът с всички части е в дизайн-канваса
+Собствен CSS — само за графики и калкулатори.
+По-големите калкулатори живеят до страницата си, например `public/imoti/` за „Имоти for dummies“: `calc.js` (само сметки,
+с тестове в `tests/imoti.test.js`), `data.js` (данните с източниците), `charts.js` и `app.js`. Каталогът с всички части е в дизайн-канваса
 „Stuff for dummies — consistent guides and design library“.
 
 Страниците в приложението се сглобяват и от блоковете в `src/lib/bn.js`:

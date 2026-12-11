@@ -16,9 +16,15 @@ export const TOPICS = [
   { id: 'sofia', label: 'София' },
   { id: 'state', label: 'Държавата' },
   { id: 'web', label: 'Интернет' },
+  { id: 'imoti', label: 'Имоти' },
 ];
 
 export const ARTICLES = [
+  {
+    id: 'imoti', topic: 'imoti', date: '2026-12-11', href: './imoti-for-dummies.html',
+    title: 'Имоти', big: '× 2,49', bigNote: 'цените на жилищата от 2015 г.',
+    dek: 'Цени, сделки, строителство и лихви в шестте големи града. Колко струва покупката с таксите, наем или собствено жилище, и какво става на старини. С ипотечен и още осем калкулатора.',
+  },
   {
     id: 'ivkoni-apple', topic: 'web', date: '2026-12-10', href: './ivkoni-apple-for-dummies.html',
     title: 'Дизайн копие', big: '8 от 12', bigNote: 'мерки съвпадат с apple.com',

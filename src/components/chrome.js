@@ -5,7 +5,7 @@ import { esc } from '../lib/format.js';
 import { TOPICS, nextArticle } from '../articles.js';
 
 // Темите на наръчниците → темата в справочника, където са числата им.
-const REF_TEMA = { budget: 'pari', taxes: 'pari', state: 'darzhava' };
+const REF_TEMA = { budget: 'pari', taxes: 'pari', state: 'darzhava', imoti: 'pari' };
 
 /** Адрес вътре в сайта: самостоятелните страници стигат до приложението през „./“. */
 const to = (href, standalone) => (standalone && href.startsWith('#/') ? './' + href : href);
