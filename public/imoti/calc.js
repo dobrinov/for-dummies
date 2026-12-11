@@ -179,17 +179,18 @@ export function yearsToSave(p) {
   let pot = p.have;
   let price = p.price;
   let monthly = p.monthly;
+  const goal = p.needAt || ((price) => price * p.need); // needAt: точната цел при дадена цена (с таксите)
   const md = Math.pow(1 + p.deposit, 1 / 12) - 1;
   const mg = Math.pow(1 + p.growth, 1 / 12) - 1;
   // По точка за всеки месец, за да е равномерна оста на графиката.
-  const path = [{ month: 0, pot, need: price * p.need, price }];
-  if (pot >= price * p.need) return { months: 0, price, pot, path };
+  const path = [{ month: 0, pot, need: goal(price), price }];
+  if (pot >= goal(price)) return { months: 0, price, pot, path };
   for (let m = 1; m <= 50 * 12; m++) {
     pot = pot * (1 + md) + monthly;
     price *= 1 + mg;
     if (m % 12 === 0) monthly *= 1 + p.saveGrowth;
-    path.push({ month: m, pot, need: price * p.need, price });
-    if (pot >= price * p.need) return { months: m, price, pot, path };
+    path.push({ month: m, pot, need: goal(price), price });
+    if (pot >= goal(price)) return { months: m, price, pot, path };
   }
   return { months: null, price, pot, path };
 }

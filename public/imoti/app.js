@@ -229,30 +229,47 @@ calcs.mortgage = {
 // ---------- Пестя или купувам сега ----------
 const months = (m) => { const y = Math.floor(m / 12), r = m % 12; return [y ? `${y} г.` : '', r ? `${r} мес.` : ''].filter(Boolean).join(' ') || '0'; };
 calcs.save = {
-  form: () => `${money('price', 'Цена на жилището днес', 150000, 1000)}
+  form: () => `${cityChips()}${money('price', 'Цена на жилището днес', 150000, 1000)}
     ${money('have', 'Спестено досега', 10000, 1000)}
     ${money('monthly', 'Спестявам на месец', 600, 50)}
-    ${chips('goal', 'Какво събирам', [['27', 'С кредит: 20% вноска + такси'], ['22', 'С кредит до 1.02.2027: 15% + такси'], ['107', 'Без кредит: цялата цена + такси']], '27')}
+    ${chips('goal', 'Какво събирам', [['20', 'С кредит: 20% вноска + такси'], ['15', 'С кредит до 1.02.2027: 15% + такси'], ['100', 'Без кредит: цялата цена + такси']], '20')}
     ${range('growth', 'Жилищата поскъпват с … на година', -5, 15, 0.5, 6, 'pct')}
     ${range('deposit', 'Спестяванията ми носят', 0, 8, 0.25, 1.5, 'pct2', `Срочен депозит: средно ${num(D.RATE_LAST.deposit, 2)}% (${D.RATE_LAST.label}).`)}
     ${range('saveGrowth', 'Спестяването ми расте с … на година', 0, 10, 0.5, 5, 'pct', 'Колкото растат заплатите ви.')}
     ${range('rate', 'Лихва по кредита', 1.5, 8, 0.05, 2.5, 'pct2')}`,
   out(s) {
-    const need = Number(s.goal) / 100;
-    const loanShare = Math.max(0, 1 - (need - 0.07));
-    const r = C.yearsToSave({ price: s.price, have: s.have, monthly: s.monthly, saveGrowth: s.saveGrowth / 100, deposit: s.deposit / 100, growth: s.growth / 100, need });
-    const goalName = need > 1 ? 'Цел: цялата цена и таксите' : `Цел: ${pct(need, 0)} от цената (вноска и такси)`;
+    const c = city(s.city);
+    const downShare = Number(s.goal) / 100;
+    const loanShare = 1 - downShare;
+    // Таксите и данъците по днешните ставки в града, като дял от цената; растат заедно с нея.
+    const goalAt = (price) => price * downShare + costsOf(price, price * loanShare, c).total;
+    const feeShare = s.price > 0 ? costsOf(s.price, s.price * loanShare, c).pct : 0.07;
+    const need = downShare + feeShare;
+    const r = C.yearsToSave({ price: s.price, have: s.have, monthly: s.monthly, saveGrowth: s.saveGrowth / 100, deposit: s.deposit / 100, growth: s.growth / 100, need, needAt: goalAt });
+    const noLoan = loanShare <= 0;
+    const goalName = noLoan ? 'Цел: цялата цена и таксите' : `Цел: ${pct(downShare, 0)} вноска и таксите`;
     const chart = line({ x: r.path.map((p) => months(p.month)), title: 'Спестено и целта по месеци', fmtKey: 'eur', yFmt: (v) => num(v / 1000) + ' хил.', series: [{ name: 'Спестено', values: r.path.map((p) => p.pot) }, { name: goalName, values: r.path.map((p) => p.need) }] });
+    const what = noLoan ? `цялата цена и таксите (${pct(feeShare, 1)} от цената)` : `${pct(downShare, 0)} първоначална вноска и таксите (${pct(feeShare, 1)} от цената), общо ${pct(need, 1)}; останалото дава банката`;
+    // Къде отиват спестяванията при покупката: вноската и всяка такса поотделно.
+    const breakdown = (price) => {
+      const loan = price * loanShare;
+      const f = costsOf(price, loan, c);
+      const down = price - loan;
+      return `<ul class="im-items"><li><span><b>${noLoan ? 'Цената на жилището' : 'Първоначална вноска'}</b><small>${noLoan ? 'Без кредит.' : `${pct(downShare, 0)} от цената; останалите ${pct(loanShare, 0)} дава банката.`}</small></span><strong class="num">${eur(down)}</strong></li>
+        ${f.items.map((x) => `<li><span><b>${esc(x.label)}</b><small>${esc(x.note)}</small></span><strong class="num">${eur(x.v)}</strong></li>`).join('')}
+        <li class="is-total"><span><b>Целта</b><small>${eur(down)} ${noLoan ? 'цена' : 'вноска'} + ${eur(f.total)} такси и данъци (${pct(f.pct, 1)} от цената)</small></span><strong class="num">${eur(down + f.total)}</strong></li></ul>`;
+    };
     const loanNow = s.price * loanShare;
     const payNow = C.annuity(loanNow, s.rate / 100, 30);
-    const what = need > 1 ? 'цялата цена и таксите (около 7%)' : `${pct(need - 0.07, 0)} първоначална вноска и около 7% такси, общо ${pct(need, 0)} от цената; останалото дава банката`;
-    if (r.months == null) return `<div class="d-stats">${stat('Ще съберете', 'никога', 'is-dark')}${stat('Целта днес', eur(s.price * need))}</div>${verdict(`Събирате ${what}. Но жилището поскъпва по-бързо, отколкото спестявате, и целта бяга. Спестявайте повече, търсете по-евтино жилище или купете с кредит.`, false)}${chart}`;
-    if (r.months === 0) return `<div class="d-stats">${stat('Вече имате', eur(s.have), 'is-dark')}${stat('Целта днес', eur(s.price * need))}</div>${verdict(`Спестеното вече стига за ${what}.${need <= 1 ? ` Кредитът би бил около ${eur(loanNow)}, с вноска около ${eur(payNow)} на месец за 30 години.` : ''}`, true)}`;
+    if (r.months == null) return `<div class="d-stats">${stat('Ще съберете', 'никога', 'is-dark')}${stat('Целта днес', eur(goalAt(s.price)))}</div>${verdict(`Събирате ${what}. Но жилището поскъпва по-бързо, отколкото спестявате, и целта бяга. Спестявайте повече, търсете по-евтино жилище или купете с кредит.`, false)}${breakdown(s.price)}${chart}`;
+    if (r.months === 0) return `<div class="d-stats">${stat('Вече имате', eur(s.have), 'is-dark')}${stat('Целта днес', eur(goalAt(s.price)))}</div>${verdict(`Спестеното вече стига за ${what}.${!noLoan ? ` Кредитът би бил около ${eur(loanNow)}, с вноска около ${eur(payNow)} на месец за 30 години.` : ''}`, true)}${breakdown(s.price)}`;
     const loanThen = r.price * loanShare;
     const payThen = C.annuity(loanThen, s.rate / 100, 30);
-    return `<div class="d-stats">${stat('Ще съберете за', months(r.months), 'is-dark')}${stat('Тогава жилището ще струва', eur(r.price))}${stat('Ще имате спестени', eur(r.pot))}${need <= 1 ? stat('Кредит тогава', eur(loanThen)) : stat('Поскъпване, докато пестите', eur(r.price - s.price))}</div>
-      ${verdict(`Събирате ${what}. Докато пестите, жилището поскъпва с ${eur(r.price - s.price)}, затова и целта расте: от ${eur(s.price * need)} днес до ${eur(r.price * need)}.${need <= 1 ? ` Тогава кредитът ще е около ${eur(loanThen)}, с вноска около ${eur(payThen)} на месец за 30 години. Ако купите днес, кредитът е около ${eur(loanNow)} и вноската около ${eur(payNow)}, но трябват ${eur(s.price * need)} свои пари веднага.` : ''}`)}${chart}`;
+    return `<div class="d-stats">${stat('Ще съберете за', months(r.months), 'is-dark')}${stat('Тогава жилището ще струва', eur(r.price))}${stat('Ще имате спестени', eur(r.pot))}${!noLoan ? stat('Кредит тогава', eur(loanThen)) : stat('Поскъпване, докато пестите', eur(r.price - s.price))}</div>
+      ${verdict(`Събирате ${what}. Докато пестите, жилището поскъпва с ${eur(r.price - s.price)}, затова и целта расте: от ${eur(goalAt(s.price))} днес до ${eur(goalAt(r.price))}.${!noLoan ? ` Тогава кредитът ще е около ${eur(loanThen)}, с вноска около ${eur(payThen)} на месец за 30 години. Ако купите днес, кредитът е около ${eur(loanNow)} и вноската около ${eur(payNow)}, но трябват ${eur(goalAt(s.price))} свои пари веднага.` : ''}`)}
+      <p class="im-note">Целта в деня на покупката, по днешните ставки в ${esc(c.name)}:</p>${breakdown(r.price)}${chart}`;
   },
+  preset(box, s) { setVal(box, 'price', city(s.city).flat); },
 };
 
 // ---------- Купувам за инвестиция или държа парите другаде ----------
