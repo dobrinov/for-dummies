@@ -1,4 +1,4 @@
-// Защо сайтът се казва „stuff for dummies“: препратка към поредицата наръчници.
+// Защо сайтът се казва „for dummies“: препратка към поредицата наръчници.
 import { bigTitle } from '../components/header.js';
 import { whyBox } from './home.js';
 import { hashFor } from '../lib/state.js';

@@ -1,4 +1,4 @@
-/* stuff for dummies — общите стилове на всички наръчници: черна шапка, жълти секции, Rubik, дебели черни рамки.
+/* for dummies — общите стилове на всички наръчници: черна шапка, жълти секции, Rubik, дебели черни рамки.
    Поклон към поредицата For Dummies, без нейното лого и човечето.
    Приложението ги внася след styles.css и blog.css; самостоятелните страници (public/*.html) ги зареждат
    като ./guide.css заедно с ./guide.js, който рисува шапката, лентата „← Всички наръчници“ и края.
@@ -36,7 +36,7 @@ a:hover { color: var(--leaf); }
 .d-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; padding-top: 10px; padding-bottom: 10px; }
 .d-logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-size: 21px; font-weight: 900; letter-spacing: -.02em; color: #fff; }
 .d-logo:hover { color: #fff; }
-.d-logo .d-mark-inline { color: var(--sun); font-size: 19px; }
+.d-logo .d-mark-inline { color: var(--sun); font-size: 24px; }
 .d-nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .d-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sun); text-decoration: none; font-size: 16px; font-weight: 700; }
 .d-nav a:hover { color: #fff; }

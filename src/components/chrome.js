@@ -23,7 +23,7 @@ export function siteHeader({ active = null, standalone = false } = {}) {
   return `
   <header class="d-header">
     <div class="wrap-d d-header-row">
-      <a class="d-logo" href="${home(standalone)}">stuff&nbsp;${mark()}</a>
+      <a class="d-logo" href="${home(standalone)}">${mark()}</a>
       <nav class="d-nav" aria-label="Основно меню">
         ${link(home(standalone), 'Наръчници', active === 'home')}
         ${link(to('#/spravochnik', standalone), 'Справочник', active === 'ref')}
@@ -78,10 +78,10 @@ export function siteFooter({ standalone = false } = {}) {
   return `
   <footer class="g-footer">
     <div class="wrap-d g-footer-row">
-      <span>stuff ${mark()} · сложните неща, обяснени просто. Не е свързан с поредицата For Dummies на Wiley.</span>
+      <span>${mark()} · сложните неща, обяснени просто. Не е свързан с поредицата For Dummies на Wiley.</span>
       <span class="g-footer-links">
         <a class="g-rss" href="./feed.xml">${ICON_RSS}RSS</a>
-        <a href="https://github.com/dobrinov/stuff-for-dummies">GitHub</a>
+        <a href="https://github.com/dobrinov/for-dummies">GitHub</a>
         <a href="https://dobrinov.github.io/history-book-2050/">Дългата промяна, 1989–2026</a>
       </span>
     </div>

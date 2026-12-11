@@ -1,8 +1,8 @@
 {
-  "name": "stuff-for-dummies",
+  "name": "for-dummies",
   "version": "1.0.0",
   "private": true,
-  "description": "stuff for dummies — сложните неща, обяснени просто",
+  "description": "for dummies — сложните неща, обяснени просто",
   "type": "module",
   "scripts": {
     "dev": "vite",

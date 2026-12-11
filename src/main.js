@@ -34,7 +34,7 @@ function render({ routeChanged } = {}) {
   const body = page.render ? page.render(state) : renderSectionPage(page, state);
   const info = findPage(state.route);
   const name = page.docTitle || (info && info.label);
-  document.title = name ? `${name} — stuff for dummies` : 'stuff for dummies — сложните неща, обяснени просто';
+  document.title = name ? `${name} — for dummies` : 'for dummies — сложните неща, обяснени просто';
   const scroll = window.scrollY;
   // Наръчниците в приложението получават същата рамка като самостоятелните: лента отгоре и край отдолу.
   const guide = ARTICLES.find((a) => a.href === '#/' + state.route);

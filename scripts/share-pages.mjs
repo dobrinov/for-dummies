@@ -4,7 +4,7 @@
 // копие на index.html (напр. taxes-2027-for-dummies.html) със собствени og: и twitter: тагове.
 // Копието пуска същото приложение и само отваря адреса на наръчника, ако няма друг.
 
-export const SITE = 'https://dobrinov.github.io/stuff-for-dummies/';
+export const SITE = 'https://dobrinov.github.io/for-dummies/';
 
 /** Наръчниците, за които се прави входна страница: { file, route, title, description, image, alt }. */
 export function sharePages(articles) {
@@ -32,7 +32,7 @@ function setMeta(html, attr, name, value) {
 export function withMeta(html, p) {
   const url = SITE + p.file;
   const image = SITE + p.image;
-  let out = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)} — stuff for dummies</title>`);
+  let out = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)} — for dummies</title>`);
   out = setMeta(out, 'name', 'description', p.description);
   out = setMeta(out, 'property', 'og:type', 'article');
   out = setMeta(out, 'property', 'og:title', p.title);

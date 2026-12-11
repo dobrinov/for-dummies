@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const [src = 'reports/Кметовете и СОС на София.md', pagePath = 'public/sofia-mayors.html', redirectPath = 'public/sofia-mayors-report.html'] = process.argv.slice(2);
 const md = readFileSync(src, 'utf8').split('\n');
-const SITE = 'https://dobrinov.github.io/stuff-for-dummies/';
+const SITE = 'https://dobrinov.github.io/for-dummies/';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
@@ -216,6 +216,13 @@ parts.forEach((p, k) => {
   regions[key] = `\n<div class="r-part" id="${p.id}">\n<p class="r-thesis">${inline(p.title)}</p>\n${p.html}\n</div>\n`;
 });
 
+// Източниците на интерактивните части (данните в <script> на страницата, извън маркерите) влизат в същия
+// номериран списък след тези от текста: {"src": "…", "srcLabel": "…"} и ['…', 'https://…', 'Етикет'].
+let page = readFileSync(pagePath, 'utf8');
+const handWritten = page.replace(/<!-- report:(\w+) -->[\s\S]*?<!-- \/report:\1 -->/g, '');
+for (const m of handWritten.matchAll(/"src":\s*"(https?:\/\/[^"]+)"(?:,\s*"srcLabel":\s*"([^"]+)")?/g)) ref(esc(m[2] || 'източник'), esc(m[1]));
+for (const m of handWritten.matchAll(/'(https?:\/\/[^']+)',\s*'([^']+)'/g)) ref(esc(m[2]), esc(m[1]));
+
 // „Източници“: обяснение, групите от доклада и един номериран списък с всички адреси.
 const srcPart = parts[parts.length - 1];
 const host = (u) => { try { return new URL(unesc(u)).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -223,7 +230,7 @@ const list = [...refs].map(([url, r]) =>
   `<li id="izt-${r.n}"><a href="${url}" title="${url}" target="_blank" rel="noopener">${r.labels.slice(0, 3).join(' · ')}</a> <span class="s-host">${host(url)}</span></li>`).join('\n');
 regions.iztochnici = `
 <div class="r-part" id="${srcPart.id}">
-<p>Съставено от публични документи: доклади на Сметната палата, отчети за бюджета и дълга на Столична община, документи на СОС, Евростат, съдебни решения и медийни публикации. Бележките [N] в текста водят до номерирания списък по-долу. Фактите в интерактивните части (глави 3, 8–10) имат свой линк до източника.</p>
+<p>Съставено от публични документи: доклади на Сметната палата, отчети за бюджета и дълга на Столична община, документи на СОС, Евростат, съдебни решения и медийни публикации. Бележките [N] в текста и в интерактивните части водят до номерирания списък по-долу.</p>
 <p>Етикети за доказателствата: <span class="ev ev-Д">Д</span> документирано · <span class="ev ev-М">М</span> медийна информация · <span class="ev ev-С">С</span> самоотчет на общината · <span class="ev ev-Т">Т</span> твърдение или обвинение · <span class="ev ev-О">О</span> само откъс от търсачка.</p>
 <h3 class="r-h3">Основните източници по групи</h3>
 ${srcPart.html.replace(/<p class="d-body">/g, '<p>')}
@@ -232,11 +239,10 @@ ${srcPart.html.replace(/<p class="d-body">/g, '<p>')}
 <ol class="s-sources">
 ${list}
 </ol>
-<p>„stuff for dummies“ е независим граждански проект. Гербът на София е използван като символ на града и не означава одобрение от Столична община.</p>
+<p>„for dummies“ е независим граждански проект. Гербът на София е използван като символ на града и не означава одобрение от Столична община.</p>
 `;
 regions.count = String(refs.size);
 
-let page = readFileSync(pagePath, 'utf8');
 for (const [name, html] of Object.entries(regions)) {
   const re = new RegExp(`(<!-- report:${name} -->)[\\s\\S]*?(<!-- /report:${name} -->)`);
   if (!re.test(page)) throw new Error(`${pagePath} has no <!-- report:${name} --> … <!-- /report:${name} --> markers`);
@@ -258,7 +264,7 @@ const redirect = `<!doctype html>
 <link rel="canonical" href="${SITE}sofia-mayors.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="bg_BG">
-<meta property="og:site_name" content="stuff for dummies">
+<meta property="og:site_name" content="for dummies">
 <meta property="og:title" content="Кметовете на София for dummies">
 <meta property="og:description" content="Кой как управлява София, 1995–2026: четирима кмета и осем общински съвета, оценени по документи и данни.">
 <meta property="og:url" content="${SITE}sofia-mayors.html">
@@ -268,8 +274,25 @@ const redirect = `<!doctype html>
 <meta property="og:image:alt" content="Кметовете на София for dummies: 4 кмета, 8 общински съвета, 30 години, с герба на София">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}og-sofia.png">
-<meta http-equiv="refresh" content="0; url=${target}">
-<script>location.replace('./sofia-mayors.html' + (location.hash.length > 1 ? location.hash : '#${FIRST}'));</script>
+<meta http-equiv="refresh" content="2; url=${target}">
+<!-- Privacy-friendly analytics by Plausible: старият адрес се брои, после пренасочва (ref= показва откъде са дошли). -->
+<script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script>
+  (function () {
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      location.replace('./sofia-mayors.html?ref=sofia-mayors-report' + (location.hash.length > 1 ? location.hash : '#${FIRST}'));
+    }
+    window.addEventListener('load', function () { setTimeout(go, 150); });
+    setTimeout(go, 1500);
+  })();
+</script>
 </head>
 <body>
 <p>Пълният доклад вече е част от наръчника. <a href="${target}">Към „Кметовете на София for dummies“</a>.</p>

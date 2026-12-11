@@ -186,7 +186,7 @@ test('every article has its own og: title, description and image', async () => {
 
 test('address bar moves to the guide share page and back', async () => {
   const { shareUrl } = await import('../src/lib/share.js');
-  const base = '/stuff-for-dummies/';
+  const base = '/for-dummies/';
   assert.equal(shareUrl(base, '#/taxes-2027', 'taxes-2027'), base + 'taxes-2027-for-dummies.html#/taxes-2027');
   assert.equal(shareUrl(base + 'taxes-2027-for-dummies.html', '#/taxes-2027', 'taxes-2027'), null);
   assert.equal(shareUrl(base + 'taxes-2027-for-dummies.html', '#/spravochnik', 'spravochnik'), base + '#/spravochnik');
@@ -253,7 +253,7 @@ test('RSS: запис за всеки наръчник и всяко издан�
   const editions = ARTICLES.reduce((n, a) => n + ((a.history && a.history.length) || 1), 0);
   assert.equal(items.length, editions);
   assert.equal(new Set(items.map((i) => i.guid)).size, items.length);
-  for (const i of items) assert.match(i.link, /^https:\/\/dobrinov\.github\.io\/stuff-for-dummies\/[\w-]+\.html$/);
+  for (const i of items) assert.match(i.link, /^https:\/\/dobrinov\.github\.io\/for-dummies\/[\w-]+\.html$/);
   assert.equal(rfc822('2026-12-11'), 'Fri, 11 Dec 2026 08:00:00 GMT');
   const xml = buildFeed(ARTICLES);
   assert.ok(xml.startsWith('<?xml') && xml.includes('<rss version="2.0"') && !xml.includes('undefined'));
@@ -266,7 +266,7 @@ test('самостоятелните наръчници ползват обща�
     assert.ok(html.includes(`<body data-guide="${a.id}"`), `${a.id}: data-guide`);
     assert.ok(html.includes('href="./guide.css"') && html.includes('src="./guide.js"'), `${a.id}: guide.css/js`);
     assert.ok(html.includes('application/rss+xml'), `${a.id}: RSS`);
-    assert.ok(!html.includes('← stuff for dummies'), `${a.id}: своя връзка назад`);
+    assert.ok(!html.includes('← for dummies'), `${a.id}: своя връзка назад`);
   }
 });
 

@@ -2,10 +2,11 @@
 html,body{width:1200px;height:630px;overflow:hidden;font-family:Rubik,sans-serif;background:#FFE11A}
 .top{position:relative;height:318px;background:#111;color:#fff;padding:40px 64px 0}
 .logo{position:absolute;top:34px;right:64px;font-weight:900;font-size:30px;color:#fff;letter-spacing:-.5px}
+.logo i,.foot i,.fd{font-family:'Ruslan Display',Rubik,serif;font-weight:400;font-style:normal;letter-spacing:.5px}
 .logo i{color:#FFE11A}
 .kick{color:#FFE11A;font-weight:800;font-style:italic;font-size:30px;margin-bottom:6px}
 .big{font-weight:900;font-size:128px;line-height:.95;letter-spacing:-3px}
-.fd{color:#FFE11A;font-weight:900;font-style:italic;font-size:76px;line-height:1.05;letter-spacing:-1.5px}
+.fd{color:#FFE11A;font-size:72px;line-height:1.1}
 .stripe{height:12px;background:#1E9C8C}
 .bot{position:relative;height:300px;padding:36px 64px}
 .slogan{color:#0F6B2E;font-weight:900;font-style:italic;font-size:46px;letter-spacing:-1px;margin-bottom:26px}
