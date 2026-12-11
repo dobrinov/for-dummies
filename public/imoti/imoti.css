@@ -78,6 +78,7 @@
 .im-items small { font-size: 13px; color: var(--muted); line-height: 1.4; }
 .im-items strong { font-size: 18px; white-space: nowrap; }
 .im-items li.is-total { background: var(--ink); color: var(--sun); }
+.im-items li.is-total small { color: var(--sun); opacity: .8; }
 .im-more summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
 .im-more .im-table { margin-top: 8px; }
 

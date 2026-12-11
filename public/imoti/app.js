@@ -99,9 +99,8 @@ function slotLoans() {
 }
 
 // ---------- Калкулатор: колко жилище мога да си позволя ----------
-function costsFor(price, loan, c) {
-  return C.purchaseCosts({ price, taxValue: 0, localTax: c.tax, broker: 0.025, loan, bankFees: loan > 0 ? 350 : 0 }).total;
-}
+const costsOf = (price, loan, c) => C.purchaseCosts({ price, taxValue: 0, localTax: c.tax, broker: 0.025, loan, bankFees: loan > 0 ? 350 : 0 });
+const costsFor = (price, loan, c) => costsOf(price, loan, c).total;
 const calcs = {};
 calcs.afford = {
   form: () => `${cityChips()}
@@ -131,14 +130,19 @@ calcs.afford = {
     const savingsBind = bySavings <= byIncome;
     if (P <= 0) return verdict(`С тези доходи и спестявания не стига за жилище. Банката дава най-много ${pct(rule.ltv, 0)} от цената, а за останалото и таксите (около 7%) трябват ваши пари. ${Lmax > 0 ? `Доходът ви стига за кредит до ${eur(Lmax)}; за жилище с такъв кредит ще ви трябват около ${eur(cashForIncome)} свои пари.` : 'Въведете нетния доход на домакинството.'}`, false);
     const monthly = C.annuity(L, s.rate / 100, s.years);
+    const fees = costsOf(P, L, c);
+    const down = P - L;
     const flatOk = P >= c.flat;
     const own = pct(1 - rule.ltv, 0);
     const why = savingsBind
-      ? `Доходът ви позволява вноска до ${pct(rule.dsti, 0)} от него (${eur(pay)} на месец), тоест кредит до ${eur(Lmax)}. Но банката дава най-много ${pct(rule.ltv, 0)} от цената: другите ${own} и таксите (около 7%) плащате вие. Затова спестяванията решават: с ${eur(s.savings)} стигате до жилище за <b>${eur(P)}</b>.${byIncome > P ? ` За жилище за ${eur(byIncome)}, колкото позволява доходът, ще ви трябват около ${eur(cashForIncome)} свои пари.` : ''}`
+      ? `<b>Ограничават ви спестяванията, не доходът.</b> Доходът ви позволява вноска до ${pct(rule.dsti, 0)} от него (${eur(pay)} на месец), тоест кредит до ${eur(Lmax)}. Но банката дава най-много ${pct(rule.ltv, 0)} от цената, а другите ${own} и таксите (около ${pct(fees.pct, 1)} от цената) трябва да са ваши пари. С ${eur(s.savings)} това стига за жилище до <b>${eur(P)}</b>: ${eur(down)} първоначална вноска и ${eur(fees.total)} такси и данъци.${byIncome > P ? ` За жилище за ${eur(byIncome)}, колкото позволява доходът, ще ви трябват около ${eur(cashForIncome)} свои пари.` : ''}`
       : `Спестяванията ви биха стигнали за жилище до ${eur(bySavings)}. Но вноските по всички кредити не може да надхвърлят ${pct(rule.dsti, 0)} от дохода (${eur(pay)} на месец), затова банката ще даде най-много ${eur(Lmax)}. Доходът решава: най-скъпото жилище е <b>${eur(P)}</b> — кредитът плюс ${eur(cash)} ваши пари.`;
     return `<div class="d-stats">${stat('Доходът стига за кредит до', eur(Lmax), savingsBind ? '' : 'is-dark')}${stat(`Спестяванията стигат за ${own} и таксите на жилище до`, eur(bySavings), savingsBind ? 'is-dark' : '')}</div>
       ${verdict(why)}
-      <div class="d-stats">${stat('Значи мога да купя до', eur(P), 'is-dark')}${stat(`В ${c.name} това е около`, num(P / c.ask) + ' кв.м')}${stat('Кредит', eur(L))}${stat('Вноска', eur(monthly) + '/мес.')}${stat('Свои пари с таксите', eur(cash))}</div>
+      <div class="d-stats">${stat('Значи мога да купя до', eur(P), 'is-dark')}${stat(`В ${c.name} това е около`, num(P / c.ask) + ' кв.м')}${stat('Кредит', eur(L))}${stat('Вноска', eur(monthly) + '/мес.')}</div>
+      <ul class="im-items"><li><span><b>Първоначална вноска</b><small>Цената минус кредита: ${pct(down / P, 0)} от цената.</small></span><strong class="num">${eur(down)}</strong></li>
+      ${fees.items.map((x) => `<li><span><b>${esc(x.label)}</b><small>${esc(x.note)}</small></span><strong class="num">${eur(x.v)}</strong></li>`).join('')}
+      <li class="is-total"><span><b>Свои пари общо</b><small>${eur(down)} вноска + ${eur(fees.total)} такси и данъци (${pct(fees.pct, 1)} от цената)</small></span><strong class="num">${eur(cash)}</strong></li></ul>
       ${verdict(`Обявената цена в ${esc(c.name)} е около €${num(c.ask)}/кв.м. ${flatOk ? `Средният двустаен там (${eur(c.flat)}) е по джоба ви.` : `Средният двустаен там (${eur(c.flat)}) не е по джоба ви: липсват ${eur(c.flat - P)}.`}`, flatOk)}`;
   },
 };
