@@ -82,7 +82,7 @@
 .im-more .im-table { margin-top: 8px; }
 
 /* Стъпки на покупката */
-.im-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+.im-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 12px; }
 .im-steps li { counter-increment: s; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 16px; padding: 16px 18px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
 .im-steps li::before { content: counter(s); grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 26px; }
 .im-steps b { font-size: 19px; font-weight: 900; }
