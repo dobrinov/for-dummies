@@ -34,7 +34,7 @@ test('всеки анализ има тема, дата, заглавие и а�
 });
 
 test('новите страници се рисуват', () => {
-  for (const id of ['home', 'data', 'budget-2027', 'taxes-2027', 'spravochnik', 'why']) {
+  for (const id of ['home', 'data', 'taxes-2027', 'spravochnik', 'why']) {
     const html = PAGES[id].render(fresh());
     assert.ok(html.length > 500, id);
     assert.ok(!html.includes('undefined') && !html.includes('NaN'), `${id}: undefined/NaN в HTML`);
@@ -45,8 +45,41 @@ test('филтърът по тема показва само тези анали
   const s = fresh();
   s.ui.home = { topic: 'sofia' };
   const html = PAGES.home.render(s);
-  const shelf = html.slice(html.indexOf('class="d-shelf"'));
-  for (const a of ARTICLES) assert.equal(shelf.includes(`d-book-title">${a.title}<`), a.topic === 'sofia', a.id);
+  const list = html.slice(html.indexOf('id="g-list"'));
+  for (const a of ARTICLES) assert.equal(list.includes(`g-row-title">${a.title} `), a.topic === 'sofia', a.id);
+});
+
+test('началото: търсене, подредба и тема от адреса', async () => {
+  const { search, listFor } = await import('../src/pages/home.js');
+  assert.deepEqual(search('кмет').map((a) => a.id), ['sofia-mayors']);
+  assert.equal(search('').length, ARTICLES.length);
+  const az = listFor({ sort: 'az' }).map((a) => a.title);
+  assert.deepEqual(az, [...az].sort((a, b) => a.localeCompare(b, 'bg')));
+  const s = fresh();
+  s.tema = 'taxes';
+  const html = PAGES.home.render(s);
+  assert.ok(html.includes('data-topic="taxes" aria-pressed="true"'));
+});
+
+test('всеки наръчник има рамка: лента назад, край и следващ', async () => {
+  const { guideBar, guideEnd, siteFooter } = await import('../src/components/chrome.js');
+  const { nextArticle } = await import('../src/articles.js');
+  for (const a of ARTICLES) {
+    const bar = guideBar(a, { standalone: !a.href.startsWith('#/') });
+    assert.ok(bar.includes('Всички наръчници') && bar.includes('class="g-back"'), a.id);
+    const end = guideEnd(a);
+    const next = nextArticle(a);
+    assert.ok(next && next.id !== a.id && end.includes(next.title), a.id);
+  }
+  assert.ok(guideBar(ARTICLES[0], { standalone: true }).includes('href="./"'));
+  assert.ok(siteFooter().includes('./feed.xml'));
+});
+
+test('„for dummies“ никога не е в наклонен Rubik', () => {
+  for (const id of ['home', 'taxes-2027', 'why']) {
+    const html = PAGES[id].render(fresh());
+    assert.ok(!/<i[^>]*>\s*for dummies/i.test(html), id);
+  }
 });
 
 test('всеки раздел в „Данни“ се рисува без грешки', () => {
@@ -58,10 +91,9 @@ test('всеки раздел в „Данни“ се рисува без гр�
   }
 });
 
-test('бюджет 2027: разбивките събират приходите и разходите', async () => {
-  const { B2027 } = await import('../src/pages/budget2027.js');
-  const html = PAGES['budget-2027'].render(fresh());
-  assert.ok(html.includes('€56,76 млрд.') && html.includes('€50,76 млрд.'));
+test('бюджет 2027: дефицитът е разликата между разходите и приходите', async () => {
+  const { B2027 } = await import('../src/data/budget2027.js');
+  assert.ok(!PAGES['budget-2027'], 'резюмето в приложението е премахнато: наръчникът е един');
   assert.equal(Math.round((B2027.spending - B2027.revenue) / 100) * 100, B2027.deficit);
 });
 
@@ -214,3 +246,27 @@ test('taxes page: chapters in order, company calculator and history chart', () =
   s.ui['taxes-biz'] = { rev: 70000 };
   assert.match(PAGES['taxes-2027'].render(s), /data-action="biz-vat" data-on="0" aria-pressed="false" disabled/);
 });
+
+test('RSS: запис за всеки наръчник и всяко издание, с пълни адреси', async () => {
+  const { feedItems, buildFeed, rfc822 } = await import('../scripts/guide-assets.mjs');
+  const items = feedItems(ARTICLES);
+  const editions = ARTICLES.reduce((n, a) => n + ((a.history && a.history.length) || 1), 0);
+  assert.equal(items.length, editions);
+  assert.equal(new Set(items.map((i) => i.guid)).size, items.length);
+  for (const i of items) assert.match(i.link, /^https:\/\/dobrinov\.github\.io\/stuff-for-dummies\/[\w-]+\.html$/);
+  assert.equal(rfc822('2026-12-11'), 'Fri, 11 Dec 2026 08:00:00 GMT');
+  const xml = buildFeed(ARTICLES);
+  assert.ok(xml.startsWith('<?xml') && xml.includes('<rss version="2.0"') && !xml.includes('undefined'));
+});
+
+test('самостоятелните наръчници ползват общата рамка', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const a of ARTICLES.filter((x) => !x.href.startsWith('#/'))) {
+    const html = readFileSync(new URL('../public/' + a.href.slice(2), import.meta.url), 'utf8');
+    assert.ok(html.includes(`<body data-guide="${a.id}"`), `${a.id}: data-guide`);
+    assert.ok(html.includes('href="./guide.css"') && html.includes('src="./guide.js"'), `${a.id}: guide.css/js`);
+    assert.ok(html.includes('application/rss+xml'), `${a.id}: RSS`);
+    assert.ok(!html.includes('← stuff for dummies'), `${a.id}: своя връзка назад`);
+  }
+});
+

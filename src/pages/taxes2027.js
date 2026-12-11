@@ -3,7 +3,7 @@ import './taxes2027.css';
 import { fmt, esc, EUR } from '../lib/format.js';
 import { bars, live, metricRow, FLOAT } from '../lib/bn.js';
 import { bigTitle } from '../components/header.js';
-import { B2027 } from './budget2027.js';
+import { B2027 } from '../data/budget2027.js';
 import { T } from './taxes.js';
 import { bizBlock, bizOut, bizToggles, bizState, bizCalc, asSalary, compareTable, historyBlock, VAT_TH, vatThByYear, SELF } from './taxesBiz.js';
 
@@ -271,7 +271,7 @@ export default {
       <div class="wrap-d">
         <p class="d-slogan">Наръчник за тези, които плащат сметката!</p>
         <p class="d-lead">На заплата или с фирма, с ДДС или без: плъзнете сумата и вижте накъде отива всяко евро, сега и от 1 януари 2027 г. После: как се е променяло през годините, кой плаща, колко се събира и къде отиват парите.</p>
-        <nav class="d-pills" aria-label="Глави">
+        <nav class="d-pills" id="sadarzhanie" aria-label="Глави">
           ${[['glava-1', '1 · На заплата'], ['glava-2', '2 · С фирма'], ['glava-3', '3 · Заплата или фирма?'], ['glava-4', '4 · По години'], ['glava-5', '5 · Кой плаща'], ['glava-6', '6 · Къде отиват парите']]
             .map(([to, l]) => `<a class="d-pill" href="#/taxes-2027" data-action="tx-jump" data-to="${to}">${l}</a>`).join('')}
           <a class="d-pill is-light" href="#/taxes-2027" data-action="tx-jump" data-to="pishtov">Пищов</a>

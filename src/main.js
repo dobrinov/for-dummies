@@ -1,6 +1,6 @@
 import './styles.css';
 import './blog.css';
-import './dummies.css';
+import './guide.css';
 import { initBn } from './lib/bn.js';
 import { state, update, onChange, syncFromHash } from './lib/state.js';
 import { renderHeader } from './components/header.js';
@@ -8,6 +8,8 @@ import { renderSectionPage } from './components/sectionPage.js';
 import { PAGES } from './pages/index.js';
 import { findPage } from './pages/registry.js';
 import { shareUrl } from './lib/share.js';
+import { ARTICLES } from './articles.js';
+import { guideBar, guideEnd, siteFooter, initProgress } from './components/chrome.js';
 
 const app = document.getElementById('app');
 
@@ -34,18 +36,14 @@ function render({ routeChanged } = {}) {
   const name = page.docTitle || (info && info.label);
   document.title = name ? `${name} — stuff for dummies` : 'stuff for dummies — сложните неща, обяснени просто';
   const scroll = window.scrollY;
-  const main = page.bleed ? `<main class="main-bleed">${body}</main>` : `<main class="wrap main">${body}</main>`;
-  app.innerHTML = `${renderHeader(state)}${main}${footer()}`;
+  // Наръчниците в приложението получават същата рамка като самостоятелните: лента отгоре и край отдолу.
+  const guide = ARTICLES.find((a) => a.href === '#/' + state.route);
+  const inner = guide ? `${body}${guideEnd(guide)}` : body;
+  const main = page.bleed ? `<main class="main-bleed">${inner}</main>` : `<main class="wrap main">${inner}</main>`;
+  app.innerHTML = `${renderHeader(state)}${guide ? guideBar(guide) : ''}${main}${siteFooter()}`;
   syncShareUrl();
   if (routeChanged) window.scrollTo(0, 0);
   else window.scrollTo(0, scroll);
-}
-
-function footer() {
-  return `<footer class="site-footer"><div class="wrap footer-row">
-    <span>stuff <i>for dummies</i> · сложните неща, обяснени просто. Не е свързан с поредицата For Dummies на Wiley.</span>
-    <span><a href="https://github.com/dobrinov/stuff-for-dummies">GitHub</a> · <a href="https://dobrinov.github.io/history-book-2050/">Дългата промяна, 1989–2026</a></span>
-  </div></footer>`;
 }
 
 // Всички действия минават през data-action.
@@ -61,6 +59,12 @@ const ACTIONS = {
   'select-region': (el) => update({ region: el.value === '' ? null : Number(el.value) }),
   'clear-region': () => update({ region: null }),
   real: () => update({ real: !state.real }),
+  // Котви в страницата: адресите след # са за маршрути, затова се превърта с код.
+  'scroll-to': (el) => {
+    const target = document.getElementById(el.dataset.to);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
 };
 
 function handle(e, type) {
@@ -96,6 +100,7 @@ app.addEventListener('click', (e) => {
 });
 
 initBn(app);
+initProgress();
 onChange(render);
 window.addEventListener('hashchange', syncFromHash);
 syncFromHash();

@@ -1,22 +1,67 @@
-// Начало: голямото заглавие, рафтът с наръчници, защо „for dummies“ и други проекти.
+// Начало: голямото заглавие с търсене, най-новите наръчници, всички наръчници (филтър, подредба) и RSS.
+// Подредено за много наръчници: корици само за последните четири, всички останали са редове.
 import { esc } from '../lib/format.js';
-import { hashFor } from '../lib/state.js';
-import { bigTitle } from '../components/header.js';
-import { ARTICLES, TOPICS, showDate } from '../articles.js';
+import { mark, ICON_RSS } from '../components/chrome.js';
+import { ARTICLES, TOPICS, showDate, edition, updated } from '../articles.js';
+
+const LATEST = 4;
+const topicOf = (a) => TOPICS.find((t) => t.id === a.topic);
+const titleClass = (t) => (t.length > 26 ? ' is-longer' : t.length > 12 ? ' is-long' : '');
+/** „Издание 2 · 11 декември 2026“ или само датата. */
+const stamp = (a) => (edition(a) > 1 ? `Издание ${edition(a)} · ${showDate(updated(a))}` : showDate(a.date));
 
 function book(a) {
-  const topic = TOPICS.find((t) => t.id === a.topic);
+  const topic = topicOf(a);
   return `<a class="d-book" href="${esc(a.href)}">
     <span class="d-cover">
-      <span class="d-cover-top"><small>${esc(topic ? topic.label : '')}</small><span class="d-book-title">${esc(a.title)}</span></span>
+      <span class="d-cover-top"><small>${esc(topic ? topic.label : '')}</small><span class="d-book-title${titleClass(a.title)}" title="${esc(a.title)}">${esc(a.title)}</span></span>
       <span class="d-cover-stripe"></span>
-      <span class="d-cover-body"><i>for dummies</i>
+      <span class="d-cover-body">${mark()}
         <span class="d-cover-big"><strong class="num">${esc(a.big)}</strong><span>${esc(a.bigNote || '')}</span></span>
       </span>
     </span>
-    <span class="d-book-dek">${esc(a.dek)}</span>
-    <span class="d-book-date">${esc(showDate(a.date))}</span>
+    <span class="d-book-stamp">${esc(stamp(a))}</span>
   </a>`;
+}
+
+function row(a) {
+  const topic = topicOf(a);
+  return `<a class="g-row" href="${esc(a.href)}">
+    <span class="g-row-topic">${esc(topic ? topic.label : '')}</span>
+    <span class="g-row-main"><span class="g-row-title">${esc(a.title)} ${mark()}</span><span class="g-row-dek">${esc(a.dek)}</span></span>
+    <span class="g-row-side"><strong class="num">${esc(a.big)}</strong><span>${esc(stamp(a))}</span></span>
+  </a>`;
+}
+
+const norm = (s) => s.toLocaleLowerCase('bg');
+/** Наръчниците, които отговарят на търсенето (заглавие, описание, тема). */
+export function search(q, list = ARTICLES) {
+  const n = norm(q.trim());
+  if (!n) return list;
+  return list.filter((a) => norm(`${a.title} ${a.dek} ${a.bigNote || ''} ${topicOf(a)?.label || ''}`).includes(n));
+}
+
+/** Списъкът под „Всички наръчници“: търсене → тема → подредба. */
+export function listFor({ q = '', topic = 'all', sort = 'new' } = {}) {
+  const found = search(q).filter((a) => topic === 'all' || a.topic === topic);
+  return sort === 'az'
+    ? [...found].sort((a, b) => a.title.localeCompare(b.title, 'bg'))
+    : [...found].sort((a, b) => updated(b).localeCompare(updated(a)));
+}
+
+function listHtml(ui) {
+  const list = listFor(ui);
+  if (list.length) return list.map(row).join('');
+  return `<p class="g-empty">Няма наръчник за „${esc(ui.q)}“. Потърсете в <a href="#/spravochnik">справочника</a>.</p>`;
+}
+
+function chipsHtml(ui) {
+  const found = search(ui.q);
+  const chips = [{ id: 'all', label: 'Всички' }, ...TOPICS];
+  return chips.map((c) => {
+    const n = c.id === 'all' ? found.length : found.filter((a) => a.topic === c.id).length;
+    return `<button type="button" data-action="topic" data-topic="${c.id}" aria-pressed="${ui.topic === c.id}">${esc(c.label)} <span>${n}</span></button>`;
+  }).join('');
 }
 
 /** Карето „Защо for dummies?“ — на началото и на собствена страница. */
@@ -47,42 +92,68 @@ const PROMO = `
     </span>
   </a>`;
 
+/** Състоянието на началото; темата може да дойде от адреса (#/?tema=sofia). */
+function homeUi(state) {
+  const ui = (state.ui.home ||= { q: '', sort: 'new', topic: null });
+  if (ui.topic == null) ui.topic = TOPICS.some((t) => t.id === state.tema) ? state.tema : 'all';
+  ui.q ??= '';
+  ui.sort ??= 'new';
+  return ui;
+}
+
 export default {
   id: 'home',
   bleed: true,
   render(state) {
-    const ui = (state.ui.home ||= { topic: 'all' });
-    const list = ARTICLES.filter((a) => ui.topic === 'all' || a.topic === ui.topic);
-    const chips = [{ id: 'all', label: 'Всички' }, ...TOPICS];
+    const ui = homeUi(state);
+    const latest = [...ARTICLES].sort((a, b) => updated(b).localeCompare(updated(a))).slice(0, LATEST);
     return `
-    ${bigTitle({ question: 'Чудите се как работи нещо?', word: 'Обяснено' })}
-    <section class="d-intro">
+    <section class="d-hero">
       <div class="wrap-d">
-        <p class="d-slogan">Сложните неща, обяснени просто!</p>
-        <p class="d-lead">Наръчници за всичко, за което сте се чудили: от парите и държавата до науката и ежедневието. На български, с човешки думи и с източник за всеки факт. Заглавията са на английски: „for dummies“, като известните книги.</p>
-        <nav class="d-pills" aria-label="Наръчници">
-          ${ARTICLES.map((a) => `<a class="d-pill" href="${esc(a.href)}">${esc(a.title)}</a>`).join('')}
-          <a class="d-pill is-light" href="${hashFor('spravochnik')}">Справочник</a>
-        </nav>
+        <p class="d-hero-q">Чудите се как работи нещо?</p>
+        <h1><b>Обяснено</b><span class="d-mark is-plain">for dummies</span></h1>
+        <label class="g-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span class="sr-only">Търсене в наръчниците</span>
+          <input type="search" data-input="search" value="${esc(ui.q)}" placeholder="Търсете в ${ARTICLES.length} наръчника: данъци, София, бюджет…" autocomplete="off">
+        </label>
       </div>
     </section>
-    <div class="d-rule"></div>
+    <div class="d-stripe"></div>
 
-    <section class="d-section" aria-labelledby="shelf-h">
+    <section class="d-section" aria-labelledby="latest-h">
       <div class="wrap-d">
-        <div class="d-ch-head">
-          <div class="d-ch-num">${ARTICLES.length}</div>
-          <div><span class="d-ch-kicker">Наръчника досега</span><h2 id="shelf-h">Рафтът</h2></div>
+        <div class="g-head-row"><h2 id="latest-h">Най-нови</h2><span>Нови наръчници и нови издания</span></div>
+        <div class="d-shelf is-latest">${latest.map(book).join('')}</div>
+      </div>
+    </section>
+
+    <section class="d-section" aria-labelledby="all-h">
+      <div class="wrap-d">
+        <div class="g-head-row" style="border-top:8px solid var(--ink);padding-top:28px">
+          <h2 id="all-h">Всички наръчници <span id="g-count">${listFor(ui).length}</span></h2>
+          <div class="g-toggle" role="group" aria-label="Подредба">
+            <button type="button" data-action="sort" data-sort="new" aria-pressed="${ui.sort === 'new'}">Нови</button>
+            <button type="button" data-action="sort" data-sort="az" aria-pressed="${ui.sort === 'az'}">А–Я</button>
+          </div>
         </div>
-        <div class="d-chips" role="group" aria-label="Тема">
-          ${chips.map((c) => `<button type="button" data-action="topic" data-topic="${c.id}" aria-pressed="${ui.topic === c.id}">${esc(c.label)}</button>`).join('')}
-        </div>
-        <div class="d-shelf">${list.map(book).join('')}</div>
+        <div class="d-chips" id="g-chips" role="group" aria-label="Тема">${chipsHtml(ui)}</div>
+        <div class="g-rows" id="g-list" aria-live="polite">${listHtml(ui)}</div>
       </div>
     </section>
 
     <section class="d-home-end">
       <div class="wrap-d">
+        <div class="g-subscribe">
+          <div class="g-subscribe-text">
+            <span class="g-subscribe-icon" aria-hidden="true">${ICON_RSS.replace('width="14" height="14"', 'width="30" height="30"')}</span>
+            <div><h2>Следете за нови наръчници с RSS</h2><p>В емисията идват и новите издания на наръчниците, с какво е ново в тях.</p></div>
+          </div>
+          <div class="d-pills">
+            <a class="d-pill" href="./feed.xml">Абонирайте се: feed.xml</a>
+            <a class="d-pill is-light" href="https://aboutfeeds.com/">Какво е RSS?</a>
+          </div>
+        </div>
         ${whyBox()}
         <div class="d-glossary">
           <span>КАК СЕ ЧЕТЕ НАРЪЧНИК</span>
@@ -90,6 +161,7 @@ export default {
             <div><dt>Глави</dt><dd>всеки наръчник е разделен на кратки глави, по една тема.</dd></div>
             <div><dt>Карета</dt><dd>„Запомнете“, „Внимание“, „Техническо“ и „Съвет“ показват важното.</dd></div>
             <div><dt>Пищов</dt><dd>накрая няколко реда, които стигат да запомните всичко.</dd></div>
+            <div><dt>Издания</dt><dd>когато има нови факти, наръчникът се обновява, а отгоре пише какво е ново.</dd></div>
             <div><dt>Справочник</dt><dd>всички числа, ставки и думи от наръчниците, на едно място.</dd></div>
           </dl>
         </div>
@@ -98,6 +170,20 @@ export default {
     </section>`;
   },
   actions: {
-    topic: (el, { state, update }) => update({ ui: { ...state.ui, home: { topic: el.dataset.topic } } }),
+    topic: (el, { state, update }) => update({ ui: { ...state.ui, home: { ...homeUi(state), topic: el.dataset.topic } } }),
+    sort: (el, { state, update }) => update({ ui: { ...state.ui, home: { ...homeUi(state), sort: el.dataset.sort } } }),
+  },
+  // Търсенето обновява само списъка, за да не губи полето фокуса.
+  inputs: {
+    search: (el, { state }) => {
+      const ui = homeUi(state);
+      ui.q = el.value;
+      const list = document.getElementById('g-list');
+      if (list) list.innerHTML = listHtml(ui);
+      const chips = document.getElementById('g-chips');
+      if (chips) chips.innerHTML = chipsHtml(ui);
+      const count = document.getElementById('g-count');
+      if (count) count.textContent = String(listFor(ui).length);
+    },
   },
 };

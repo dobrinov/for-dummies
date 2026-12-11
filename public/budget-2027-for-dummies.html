@@ -28,6 +28,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Ruslan+Display&amp;display=swap">
+<!-- Общите стилове на наръчниците; правилата на страницата по-долу са с предимство. -->
+<link rel="stylesheet" href="./guide.css">
+<link rel="alternate" type="application/rss+xml" title="stuff for dummies" href="./feed.xml">
+<script type="module" src="./guide.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -35,9 +39,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#FFFDF4;overflow-x:hidden}
 a{color:#111111}a:hover{color:#0F6B2E}
 a:focus-visible{outline:3px solid #1E9C8C;outline-offset:3px}
-section[id]{scroll-margin-top:12px}
-.back{display:inline-block;color:#FFE11A;font:700 15px/1.2 Rubik,Arial,sans-serif;text-decoration:none;padding:12px 0}
-.back:hover{color:#FFFFFF;text-decoration:underline}
+section[id]{scroll-margin-top:84px}
 </style>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
@@ -46,30 +48,16 @@ section[id]{scroll-margin-top:12px}
   plausible.init()
 </script>
 </head>
-<body>
+<body data-guide="budget-2027">
 <div style="width: 100%; min-height: 100vh; background: #FFFDF4; color: #111111; font-family: 'Rubik', 'Arial Black', Arial, sans-serif;">
 
-  <header style="background: #111111; padding: 28px 20px 40px;">
-    <div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative;">
-      <a class="back" href="./" style="align-self: flex-start;">← stuff for dummies</a>
-      <div style="align-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
-        <p style="margin: 0; color: #FFE11A; font-size: 20px; font-weight: 700; font-style: italic;">Чудите се накъде отиват данъците ви?</p>
-        <div style="transform: rotate(6deg); border: 4px solid #FFE11A; border-radius: 10px; padding: 6px 14px; color: #FFE11A; font-weight: 900; font-size: 18px; letter-spacing: 3px; text-align: center; line-height: 1.15;">ПРОЕКТ<br><span style="font-size: 11px; font-weight: 700; letter-spacing: 1.5px;">ОЩЕ НЕ Е ГЛАСУВАН</span></div>
-      </div>
-      <h1 style="margin: 20px 0 0; color: #FFFFFF; font-weight: 900; font-size: clamp(56px, 10vw, 120px); line-height: 0.95; letter-spacing: -3px; text-align: center;">Бюджет 2027</h1>
-      <span style="margin-top: 18px; color: #FFE11A; font-family: 'Ruslan Display', 'Rubik', serif; font-size: clamp(30px, 4vw, 46px); line-height: 1; transform: rotate(-3deg); display: inline-block;">FOR</span>
-      <div style="display: flex; align-items: flex-end; justify-content: center; gap: 2px; color: #FFE11A; font-family: 'Ruslan Display', 'Rubik', serif; font-size: clamp(64px, 13vw, 150px); line-height: 1;">
-        <span style="display: inline-block; transform: rotate(-5deg) translateY(4px);">D</span>
-        <span style="display: inline-block; transform: rotate(3deg) translateY(-6px);">U</span>
-        <span style="display: inline-block; transform: rotate(-2deg);">M</span>
-        <span style="display: inline-block; transform: rotate(4deg) translateY(-8px);">M</span>
-        <span style="display: inline-block; transform: rotate(-4deg) translateY(2px);">I</span>
-        <span style="display: inline-block; transform: rotate(2deg) translateY(-4px);">E</span>
-        <span style="display: inline-block; transform: rotate(-6deg) translateY(6px);">S</span>
-      </div>
+  <section class="d-hero">
+    <div class="wrap-d">
+      <div class="d-hero-top"><p class="d-hero-q">Чудите се накъде отиват данъците ви?</p><span class="g-stamp">ПРОЕКТ<small>ОЩЕ НЕ Е ГЛАСУВАН</small></span></div>
+      <h1><b>Бюджет 2027</b><span class="d-mark"><span>for</span> dummies</span></h1>
     </div>
-  </header>
-  <div style="height: 12px; background: #1E9C8C;"></div>
+  </section>
+  <div class="d-stripe"></div>
 
   <section style="background: #FFE11A; padding: 40px 20px 0;">
     <div style="max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px;">
@@ -1125,12 +1113,13 @@ section[id]{scroll-margin-top:12px}
     </div>
   </section>
 
-  <footer style="background: #111111; color: #FFFFFF; padding: 32px 20px 40px;">
-    <div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55;">
-      <p style="margin: 0;"><b style="color: #FFE11A;">Източници:</b> Мотиви към актуализираната средносрочна бюджетна прогноза за 2027–2029 г. и проект на Закон за държавния бюджет на Република България за 2027 г., Министерство на финансите, 6 ноември 2026 г.: <a href="https://www.minfin.bg/bg/legislation7/632" style="color: #FFE11A;">minfin.bg/bg/legislation7/632</a>. За Плана за възстановяване и заема SAFE: Проект на бюджетен план на България за 2027 г., МФ, октомври 2026 г.: <a href="https://economy-finance.ec.europa.eu/document/download/efafab61-9647-40f6-8912-6cda9c96964b_bg?filename=2027_dbp_bg_bg.pdf" style="color: #FFE11A;">ec.europa.eu</a>.</p>
-      <p style="margin: 0;">Данните за сектор „Държавно управление“ са по европейската методика ЕСС 2010 и се различават от касовите (КФП) и от тези само за държавния бюджет в закона. Делът на €100 БВП и дългът на жител (при около 6,4 млн. души) са наши изчисления.</p>
+  <section class="g-sources" id="iztochnici">
+    <div class="wrap-d">
+      <h2>Източници</h2>
+      <p>Мотиви към актуализираната средносрочна бюджетна прогноза за 2027–2029 г. и проект на Закон за държавния бюджет на Република България за 2027 г., Министерство на финансите, 6 ноември 2026 г.: <a href="https://www.minfin.bg/bg/legislation7/632">minfin.bg/bg/legislation7/632</a>. За Плана за възстановяване и заема SAFE: Проект на бюджетен план на България за 2027 г., МФ, октомври 2026 г.: <a href="https://economy-finance.ec.europa.eu/document/download/efafab61-9647-40f6-8912-6cda9c96964b_bg?filename=2027_dbp_bg_bg.pdf">ec.europa.eu</a>.</p>
+      <p>Данните за сектор „Държавно управление“ са по европейската методика ЕСС 2010 и се различават от касовите (КФП) и от тези само за държавния бюджет в закона. Делът на €100 БВП и дългът на жител (при около 6,4 млн. души) са наши изчисления.</p>
     </div>
-  </footer>
+  </section>
 </div>
 </body>
 </html>

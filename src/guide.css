@@ -1,5 +1,8 @@
-/* stuff for dummies — вид на наръчник: черна шапка, жълти секции, Rubik, дебели черни рамки.
-   Поклон към поредицата For Dummies, без нейното лого и човечето. Зареждат се след styles.css и blog.css. */
+/* stuff for dummies — общите стилове на всички наръчници: черна шапка, жълти секции, Rubik, дебели черни рамки.
+   Поклон към поредицата For Dummies, без нейното лого и човечето.
+   Приложението ги внася след styles.css и blog.css; самостоятелните страници (public/*.html) ги зареждат
+   като ./guide.css заедно с ./guide.js, който рисува шапката, лентата „← Всички наръчници“ и края.
+   Правило: наръчниците се правят от тези класове. Собствен CSS — само за графики и калкулатори. */
 
 :root {
   --ink: #111111;
@@ -33,7 +36,7 @@ a:hover { color: var(--leaf); }
 .d-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; padding-top: 10px; padding-bottom: 10px; }
 .d-logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-size: 21px; font-weight: 900; letter-spacing: -.02em; color: #fff; }
 .d-logo:hover { color: #fff; }
-.d-logo i { color: var(--sun); font-style: italic; }
+.d-logo .d-mark-inline { color: var(--sun); font-size: 19px; }
 .d-nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .d-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sun); text-decoration: none; font-size: 16px; font-weight: 700; }
 .d-nav a:hover { color: #fff; }
@@ -47,6 +50,9 @@ a:hover { color: var(--leaf); }
 .d-hero h1 { margin: 10px 0 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .d-hero h1 b { font-weight: 900; font-size: clamp(56px, 11vw, 128px); line-height: .95; letter-spacing: -.03em; }
 .d-hero h1 i { color: var(--sun); font-weight: 900; font-size: clamp(36px, 6vw, 72px); line-height: 1; letter-spacing: -.01em; }
+.d-hero-top { align-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-align: left; }
+.d-hero-top .d-hero-q { flex: 1 1 300px; }
+.d-hero .wrap-d { display: flex; flex-direction: column; align-items: center; }
 .d-intro { background: var(--sun); padding: 40px 0; }
 .d-intro .wrap-d { display: flex; flex-direction: column; gap: 18px; }
 .d-slogan { margin: 0; font-size: clamp(30px, 4.5vw, 50px); font-weight: 900; font-style: italic; line-height: 1.02; letter-spacing: -.02em; color: var(--leaf); text-wrap: balance; }
@@ -194,8 +200,8 @@ a:hover { color: var(--leaf); }
 }
 
 /* Old pages and footer: same column as the header */
-.wrap { max-width: 1080px; padding-left: 20px; padding-right: 20px; }
-@media (max-width: 640px) { .wrap { padding-left: 16px; padding-right: 16px; } }
+#app .wrap { max-width: 1080px; padding-left: 20px; padding-right: 20px; }
+@media (max-width: 640px) { #app .wrap { padding-left: 16px; padding-right: 16px; } }
 
 /* Плаваща подсказка над парче от лентата */
 .bn-scope:has(.bn-float) { position: relative; }
@@ -205,3 +211,130 @@ a:hover { color: var(--leaf); }
 .bn-float-t { color: var(--sun); font-weight: 800; font-size: 15px; }
 .bn-float-v { font-weight: 800; font-size: 17px; }
 .bn-float-b { font-size: 13px; line-height: 1.4; color: #ddd; }
+
+/* ===================== Общи части на всеки наръчник (g-) ===================== */
+
+/* Самостоятелни страници: основата, която в приложението идва от styles.css. */
+body[data-guide] { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+body[data-guide] *, body[data-guide] *::before, body[data-guide] *::after { box-sizing: border-box; }
+body[data-guide] h1, body[data-guide] h2, body[data-guide] h3 { margin: 0; }
+.wrap-d { box-sizing: border-box; }
+
+/* „for dummies“: винаги Ruslan Display, никога наклонен Rubik. */
+.d-mark, .d-mark-inline { font-family: var(--display); font-weight: 400; font-style: normal; letter-spacing: .02em; }
+.d-hero h1 .d-mark { display: flex; flex-direction: column; align-items: center; color: var(--sun); font-size: clamp(64px, 12vw, 140px); line-height: 1; margin-top: 10px; text-transform: uppercase; }
+.d-hero h1 .d-mark > span { font-size: clamp(30px, 4vw, 46px); transform: rotate(-3deg); }
+.d-hero h1 .d-mark.is-plain { text-transform: none; font-size: clamp(36px, 6vw, 72px); }
+.g-stamp { transform: rotate(6deg); border: 4px solid var(--sun); border-radius: 10px; padding: 6px 14px; color: var(--sun); font-weight: 900; font-size: 18px; letter-spacing: 3px; text-align: center; line-height: 1.15; }
+.g-stamp small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+.g-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; font-weight: 700; }
+
+/* Лентата „← Всички наръчници“ под шапката: еднаква навсякъде. */
+.g-bar { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 3px solid var(--ink); font-family: var(--sans); }
+.g-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 8px; padding-bottom: 8px; }
+.g-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: var(--sun); text-decoration: none; font-weight: 800; font-size: 15px; }
+.g-back:hover { color: #fff; }
+.g-crumbs { flex: 1 1 260px; min-width: 0; font-size: 15px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-crumbs a { color: var(--muted); }
+.g-crumbs b { color: var(--ink); }
+.g-bar-tools { display: flex; align-items: center; gap: 10px; }
+.g-progress { width: 120px; height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; }
+.g-progress i { display: block; height: 100%; width: 0; background: var(--leaf); }
+.g-toc { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 999px; color: var(--ink); background: #fff; text-decoration: none; font-weight: 800; font-size: 15px; }
+.g-toc:hover { background: var(--sun-soft); color: var(--ink); }
+@media (max-width: 640px) { .g-progress { display: none; } .g-crumbs { flex-basis: 100%; order: 3; } }
+
+/* „Какво ново в това издание“ — вместо препратка към стара статия. */
+.g-new-wrap { padding: 40px 0 0; }
+.g-new { display: flex; flex-wrap: wrap; gap: 16px 24px; border: 3px solid var(--ink); border-radius: 16px; padding: 22px 24px; background: #fff; }
+.g-new-num { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--teal); border: 3px solid var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; }
+.g-new > div { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.g-new h2 { font-size: 24px; font-weight: 900; line-height: 1.2; }
+.g-new ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.5; }
+
+/* Карета: четирите вида. */
+.d-box.is-warning { background: var(--sun-soft); }
+.d-box-icon .g-dot { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; }
+.d-box.is-remember .g-dot { background: var(--sun); }
+.d-box.is-warning .g-dot { background: var(--ink); color: var(--sun); }
+.d-box.is-tech .g-dot { background: var(--teal); color: #fff; }
+.d-box.is-tip .g-dot { background: var(--leaf); color: #fff; }
+
+/* Източници, бележки [1] и история на изданията. */
+.g-ref { font-size: .65em; font-weight: 800; }
+.g-ref a { color: var(--leaf); text-decoration: none; }
+.g-sources, .g-history { padding: 48px 0; border-top: 3px solid var(--ink); }
+.g-sources .wrap-d, .g-history .wrap-d { display: flex; flex-direction: column; gap: 12px; }
+.g-sources h2, .g-history h2 { font-size: 28px; font-weight: 900; }
+.g-sources ol, .g-history ul { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.55; }
+.g-sources p { margin: 0; font-size: 15px; line-height: 1.55; }
+.g-sources a { color: var(--leaf); overflow-wrap: anywhere; }
+
+/* Краят на всеки наръчник: всички, следващ, справочник. */
+.g-end { padding: 48px 0 64px; border-top: 3px solid var(--ink); }
+.g-end .wrap-d { display: flex; flex-direction: column; gap: 20px; }
+.g-end-label { font-size: 13px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+.g-end-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.g-end-cards a { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 150px; padding: 20px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); text-decoration: none; }
+.g-end-cards a:hover { background: var(--sun-soft); color: var(--ink); }
+.g-end-cards a.is-home { background: var(--ink); color: var(--sun); }
+.g-end-cards a.is-home:hover { color: #fff; }
+.g-end-cards a.is-next { background: var(--sun); }
+.g-end-cards small { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.g-end-cards strong { font-size: 26px; font-weight: 900; line-height: 1.05; }
+.g-end-cards .d-mark-inline { font-size: 21px; }
+
+/* Долна лента (и в приложението, и на самостоятелните страници). */
+.g-footer { background: var(--ink); color: #fff; font-family: var(--sans); }
+.g-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 22px; padding-bottom: 22px; font-size: 14px; line-height: 1.5; }
+.g-footer a { color: var(--sun); }
+.g-footer .d-mark-inline { color: var(--sun); }
+.g-footer-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.g-rss { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+
+/* Начало: търсене, подредба, редове и абонамент. */
+.g-search { margin: 22px auto 0; width: 100%; max-width: 680px; display: flex; align-items: center; gap: 12px; background: #fff; border: 3px solid var(--sun); border-radius: 999px; padding: 0 20px; min-height: 58px; color: var(--ink); }
+.g-search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 18px; background: transparent; color: var(--ink); min-height: 52px; }
+.g-search input::placeholder { color: var(--muted); }
+.g-search:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
+.g-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.g-head-row h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 900; letter-spacing: -.02em; }
+.g-head-row h2 span { color: var(--leaf); }
+.g-head-row > span { font-size: 15px; font-weight: 700; color: var(--muted); }
+.g-toggle { display: flex; border: 3px solid var(--ink); border-radius: 999px; padding: 3px; }
+.g-toggle button { border: 0; border-radius: 999px; padding: 0 18px; min-height: 40px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.g-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--sun); }
+.d-chips button { cursor: pointer; font-family: inherit; }
+.d-chips button span { opacity: .7; }
+.g-rows { border: 3px solid var(--ink); border-radius: 16px; background: #fff; overflow: hidden; }
+.g-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.g-row:last-child { border-bottom: 0; }
+.g-row:hover { background: var(--sun-soft); color: var(--ink); }
+.g-row:hover .g-row-title { text-decoration: underline; text-underline-offset: 5px; }
+.g-row-topic { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--leaf); }
+.g-row-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.g-row-title { font-size: 21px; font-weight: 900; letter-spacing: -.01em; }
+.g-row-title .d-mark-inline { font-size: 17px; }
+.g-row-dek { font-size: 15px; line-height: 1.45; }
+.g-row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.g-row-side strong { font-size: 22px; font-weight: 900; color: var(--leaf); }
+.g-row-side span { font-size: 13px; color: var(--muted); }
+.g-empty { margin: 0; padding: 24px 20px; font-size: 17px; }
+@media (max-width: 640px) { .g-row { grid-template-columns: minmax(0, 1fr); } .g-row-side { align-items: flex-start; text-align: left; } }
+.g-subscribe { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; background: var(--sun); border: 3px solid var(--ink); border-radius: 16px; padding: 24px 28px; }
+.g-subscribe-text { flex: 1 1 420px; min-width: 0; display: flex; align-items: center; gap: 18px; }
+.g-subscribe-icon { width: 64px; height: 64px; flex: none; border-radius: 16px; background: var(--ink); color: var(--sun); display: flex; align-items: center; justify-content: center; }
+.g-subscribe h2 { font-size: 26px; font-weight: 900; line-height: 1.1; }
+.g-subscribe p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; }
+
+/* Корица: дълго заглавие — горната част расте, буквите намаляват, най-много 3 реда. */
+.d-cover-top { height: auto; min-height: 124px; }
+.d-book-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; line-height: 1.02; }
+.d-book-title.is-long { font-size: 23px; }
+.d-book-title.is-longer { font-size: 19px; }
+.d-cover-body .d-mark-inline { font-size: 22px; }
+.d-shelf.is-latest { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.d-book-stamp { font-size: 14px; font-weight: 700; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Котвите не остават под лентата „← Всички наръчници“. */
+main [id], body[data-guide] section[id], body[data-guide] nav[id] { scroll-margin-top: 84px; }
