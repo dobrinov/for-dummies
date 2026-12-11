@@ -98,7 +98,7 @@ function slotLoans() {
   return cols({ x: ys.map(String).concat(['10.2026']), values: ys.map((y) => D.LOAN_STOCK[y]).concat([D.LOAN_LAST.stock]), fmt: (v) => '€' + num(v / 1000, 1) + ' млрд.', yFmt: (v) => num(v / 1000) + ' млрд.', title: 'Жилищни кредити, остатък в края на годината', colorAt: (i) => (i === ys.length ? '#D9480F' : '#111111') });
 }
 
-// ---------- Калкулатор: колко жилище мога да си позволя ----------
+// ---------- Калкулатор: колко скъпо жилище мога да си позволя ----------
 const costsOf = (price, loan, c) => C.purchaseCosts({ price, taxValue: 0, localTax: c.tax, broker: 0.025, loan, bankFees: loan > 0 ? 350 : 0 });
 const costsFor = (price, loan, c) => costsOf(price, loan, c).total;
 const calcs = {};
